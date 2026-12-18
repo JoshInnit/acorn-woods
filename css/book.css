@@ -1,0 +1,147 @@
+/* Book frame, leaves, page-turn tabs, cover, text, caption, rotate prompt. Flaps live in flaps.css. */
+:root {
+  /* Matched by eye to the real board book (Postman Bear): pale butter-cream cover, off-white pages */
+  --cover: #f4ebc3;
+  --cover-dark: #e9dca6;
+  --cover-edge: #cdbf86;
+  --cover-mid: #f0e5b5;       /* flat mid-tone for the 3D leaves (gradients seamed at tile edges) */
+  --page: #fcfbf4;
+  --page-edge: #e6e2cf;
+  --ink: #23262b;
+  --accent: #80516f;
+  --desk: #2a2522;            /* dark table, as in the reference photo */
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh; display: grid; place-items: center; padding: 16px;
+  background: radial-gradient(ellipse at 50% 40%, #3a322d, var(--desk) 70%); color: var(--ink);
+  font-family: "EB Garamond", Georgia, serif; font-weight: 500;
+}
+
+/* ---------- Book: thick board cover with a lip, two boards, hinge groove at the spine ---------- */
+.book {
+  position: relative; width: min(96vw, 1280px); container-type: inline-size;
+  transition: transform 1.2s cubic-bezier(.45, 0, .2, 1);
+}
+.book > * {
+  --lip: 1.1cqw;                                     /* cover board showing around the page boards */
+  --gap: calc((100cqw - 2 * var(--lip)) * .012);
+  --pw: calc((100cqw - 2 * var(--lip) - var(--gap)) / 2);
+}
+.book.closed { transform: translateX(-25%); }        /* centre the lone cover while the book is shut */
+.frame {                                             /* the right-hand board: the book body that sits under the cover */
+  position: absolute; top: 0; bottom: 0; left: 50%; right: 0; border-radius: 0 14px 14px 0;
+  border: 1px solid var(--cover-edge); border-left: 0;
+  background: var(--cover-mid);
+  box-shadow: 0 24px 50px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.35), inset 0 -3px 0 rgba(0,0,0,.06);
+}
+.frame::before {                                     /* hinge groove, half on each board */
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--gap) / 2 + var(--lip) * .4);
+  background: linear-gradient(90deg, var(--cover-edge), var(--cover-dark));
+}
+.pages { position: relative; margin: var(--lip); height: var(--pw); perspective: 4000px; }
+.page {
+  position: relative; aspect-ratio: 1 / 1; min-width: 0; padding: 1.75%; background: var(--page);
+  box-shadow: inset 0 0 0 1px var(--page-edge);
+  display: grid; grid-template-rows: 24% 58% 18%; align-items: center; text-align: center;
+}
+.page.left  { border-radius: 14px 0 0 14px; }        /* outer corners rounded, spine corners square */
+.page.right { border-radius: 0 14px 14px 0; }
+.page::after {                                       /* soft shading toward the spine */
+  content: ""; position: absolute; top: 0; bottom: 0; width: 7%; pointer-events: none; z-index: 5;
+}
+.page.left::after  { right: 0; background: linear-gradient(90deg, transparent, rgba(0,0,0,.07)); }
+.page.right::after { left: 0;  background: linear-gradient(270deg, transparent, rgba(0,0,0,.07)); }
+
+/* ---------- Leaves: every page of the book is a board that swings about the spine ----------
+   leaf 0 = cover (front) + spread 1's left page (back); leaf i = spread i's right page (front) + spread i+1's left page (back) */
+.leaf {
+  position: absolute; left: 50%; width: calc(50% + var(--lip)); top: calc(-1 * var(--lip)); bottom: calc(-1 * var(--lip));
+  transform-origin: 0 50%; transform-style: preserve-3d; transition: transform 1.2s cubic-bezier(.45, 0, .2, 1);
+}
+.leaf.turned { transform: rotateY(-180deg); pointer-events: none; }
+.book.closed .leaf[data-i="0"] { cursor: pointer; }
+.leaf[role="button"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
+.no-anim, .no-anim * { transition: none !important; }
+.leaf > .side { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border: 1px solid var(--cover-edge); background: var(--cover-mid); }
+/* faces sit 1px apart in depth: coplanar faces bled through each other at the edges while the book was flat */
+.leaf > .front { transform: translateZ(1px); border-radius: 0 14px 14px 0; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 1px 3px rgba(0,0,0,.2); }
+.leaf > .back  { transform: rotateY(180deg) translateZ(1px); border-radius: 14px 0 0 14px; }
+.leaf[data-i="0"] > .front { box-shadow: 0 24px 50px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.35), inset 4px 0 6px -2px rgba(0,0,0,.18); }
+.leaf > .front::after, .leaf > .back::after {            /* hinge groove, half on each board */
+  content: ""; position: absolute; top: 0; bottom: 0; width: calc(var(--gap) / 2 + var(--lip) * .4); pointer-events: none;
+}
+.leaf > .front::after { left: 0; background: linear-gradient(90deg, var(--cover-edge), var(--cover-dark)); }
+/* on the closed cover the hinge is a soft shadow, not a hard-edged strip (the strip read as a stray line) */
+.leaf[data-i="0"] > .front::after { width: 3.2cqw; background: linear-gradient(90deg, rgba(110, 90, 30, .16), rgba(110, 90, 30, 0)); }
+.leaf > .back::after  { right: 0; background: linear-gradient(270deg, var(--cover-edge), var(--cover-dark)); }
+.leaf > .front > .page { position: absolute; left: calc(var(--gap) / 2); top: var(--lip); width: var(--pw); }
+.leaf > .back  > .page { position: absolute; left: var(--lip); top: var(--lip); width: var(--pw); }
+/* cover furniture: ribbon, art, title, credits (all live text) */
+.leaf > .front.outside {
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center;
+  padding: 3.2cqw 2.6cqw 3.4cqw 3.2cqw;
+}
+.ribbon {
+  position: relative; width: 86%; padding: 1.1cqw 4cqw; color: #4b2b40;
+  font: 500 1.75cqw/1.2 "EB Garamond", Georgia, serif; letter-spacing: .02em;
+  background: linear-gradient(100deg, #c9a24a, #f2dc93 30%, #d9b45a 55%, #f0d78a 80%, #c49b42);
+  clip-path: polygon(0 18%, 7% 18%, 7% 0, 93% 0, 93% 18%, 100% 18%, 94% 62%, 100% 100%, 93% 100%, 93% 82%, 7% 82%, 7% 100%, 0 100%, 6% 62%);
+  filter: drop-shadow(0 1px 0 rgba(120,80,20,.4));
+}
+.cover-art { width: 96%; height: auto; display: block; margin: -.5cqw 0; }
+.cover-title { font: 400 5.3cqw/1 "IM Fell English", Georgia, serif; color: var(--accent); }
+.credits { display: flex; align-items: center; gap: 1.6cqw; font: 400 1.65cqw/1 "IM Fell English SC", Georgia, serif; letter-spacing: .08em; color: var(--ink); }
+.credits svg { width: 3.4cqw; height: 3.4cqw; }
+.open-hint { position: absolute; left: 4.4cqw; bottom: 1.2cqw; font: italic 500 1.2cqw "EB Garamond", serif; color: rgba(80, 60, 40, .6); }
+
+/* ---------- Page-turn corners (bottom right = forward, bottom left = back) ---------- */
+.turn {
+  position: absolute; bottom: 0; z-index: 400; width: 7.5cqw; height: 7.5cqw; padding: 0; border: 0; background: none; cursor: pointer;
+  filter: drop-shadow(0 0 2px rgba(60, 40, 20, .35)); -webkit-tap-highlight-color: transparent;
+  opacity: 0; pointer-events: none; transition: opacity .4s ease;    /* hidden while a page is moving */
+}
+.turn.ready { opacity: 1; pointer-events: auto; }
+.turn:not(.ready) { transition-duration: .12s; }
+.turn[hidden] { display: none; }
+.turn.next { right: 0; }  .turn.prev { left: 0; }
+.turn::before {
+  content: ""; position: absolute; inset: 0; transition: transform .25s ease; transform-origin: bottom right;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(135deg, #fffbe8 0%, var(--cover) 42%, var(--cover-dark) 100%);
+}
+.turn.prev::before { transform-origin: bottom left; clip-path: polygon(0 0, 100% 100%, 0 100%); background: linear-gradient(225deg, #fffbe8 0%, var(--cover) 42%, var(--cover-dark) 100%); }
+.turn::after {
+  position: absolute; bottom: .5cqw; font: 600 2.8cqw/1 "EB Garamond", Georgia, serif; color: var(--accent); pointer-events: none;
+}
+.turn.next::after { content: "\203A"; right: 1cqw; }  .turn.prev::after { content: "\2039"; left: 1cqw; }
+.turn:hover::before, .turn:focus-visible::before { transform: scale(1.22); }
+.turn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.turn.ready.next:not(:hover) { animation: nudge 2.8s ease-in-out infinite; }
+@keyframes nudge { 0%, 70%, 100% { transform: translate(0, 0); } 80% { transform: translate(-3px, -3px); } 90% { transform: translate(0, 0); } }
+
+/* ---------- Text (set in HTML, never raster) ---------- */
+.verse {
+  --verse-x: 0; --verse-y: 0;                     /* per-spread nudges for manual alignment */
+  font-size: clamp(12px, 2.4vw, 31px); line-height: 1.3; padding: 0 4%;
+  transform: translate(var(--verse-x), var(--verse-y));
+}
+
+/* ---------- Caption ---------- */
+.nav { color: #f4ebc3; margin-top: 14px; text-align: center; font-size: 1.05rem; opacity: .8; }
+.stage { display: flex; flex-direction: column; align-items: center; }
+
+/* ---------- Phones: ask for landscape ---------- */
+.rotate { display: none; }
+@media (orientation: portrait) and (max-width: 820px) {
+  .stage { display: none; }
+  .rotate {
+    display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center;
+    font-family: "IM Fell English", Georgia, serif; font-size: 1.4rem; color: var(--accent); padding: 24px;
+  }
+  .rotate svg { width: 96px; height: 96px; animation: turn 2.4s ease-in-out infinite; }
+}
+@keyframes turn { 0%, 15% { transform: rotate(0); } 55%, 100% { transform: rotate(-90deg); } }
+
+@media (prefers-reduced-motion: reduce) { .book, .leaf, .flap, .turn::before { transition-duration: 0s !important; transition-delay: 0s !important; } .hint path, .turn { animation: none; } .rotate svg { animation: none; } }

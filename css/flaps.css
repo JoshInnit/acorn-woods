@@ -1,0 +1,33 @@
+/* Illustration area and the lift-the-flap mechanics + highlighted outline. */
+/* ---------- Art + flap ---------- */
+.art { position: relative; width: 100%; aspect-ratio: 3 / 2; isolation: isolate; }
+.art > img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.flap-zone { position: absolute; perspective: 500px; z-index: 2; }
+.flap-zone.zone-left, .flap-zone.zone-right { perspective: 1600px; }
+.flap {
+  position: absolute; inset: 0; display: block; background: none; border: 0; padding: 0;
+  cursor: pointer; touch-action: manipulation; transform-style: preserve-3d;
+  transition: transform 680ms ease-in-out;
+}
+.flap.hinge-top   { transform-origin: 50% 0; }
+.flap.hinge-left  { transform-origin: 0 50%; }
+.flap.hinge-right { transform-origin: 100% 50%; }
+.flap.hinge-top.open   { transform: rotateX(180deg); }
+.flap.hinge-left.open  { transform: rotateY(-180deg); }
+.flap.hinge-right.open { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform-style: preserve-3d; }
+.face img { position: absolute; max-width: none; object-fit: fill; display: block; pointer-events: none; }
+.hinge-top .reverse   { transform: rotateX(180deg); }
+.hinge-left .reverse, .hinge-right .reverse { transform: rotateY(180deg); }
+
+/* Affordance: a cream wash plus dashed border that follow the flap's real outline (traced from its alpha) */
+.hint { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.hint path {
+  fill: rgba(255, 246, 214, .42); stroke: #fff3c8; stroke-width: 2.5;
+  stroke-dasharray: 9 7; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke;
+  transition: fill 200ms; animation: glow 2.6s ease-in-out infinite;
+}
+.hint .edge { fill: none; stroke: rgba(88, 44, 74, .75); stroke-width: 4.5; animation: none; }   /* plum underlay so the cream dashes read on any art */
+.flap:hover .hint path:not(.edge), .flap:focus-visible .hint path:not(.edge) { fill: rgba(255, 246, 214, .65); animation: none; }
+@keyframes glow { 50% { fill: rgba(255, 246, 214, .22); } }
+.flap:focus-visible { outline: none; }

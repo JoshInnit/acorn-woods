@@ -1,0 +1,44 @@
+{
+  "baseCanvas": {
+    "width": 1536,
+    "height": 1024
+  },
+  "flapVisibleBounds": {
+    "x": 397,
+    "y": 485,
+    "width": 710,
+    "height": 211
+  },
+  "hinge": {
+    "edge": "top",
+    "transformOrigin": "50% 0%",
+    "angleOpenDegrees": 180
+  },
+  "front": {
+    "filename": "spread-05-flap-front.png",
+    "canvas": [
+      2172,
+      724
+    ],
+    "opaqueBounds": [
+      60,
+      38,
+      2047,
+      655
+    ]
+  },
+  "reverse": {
+    "filename": "spread-05-flap-reverse.png",
+    "canvas": [
+      2172,
+      724
+    ],
+    "opaqueBounds": [
+      55,
+      25,
+      2056,
+      683
+    ]
+  },
+  "notes": "Opaque bounds are x,y,width,height at alpha>128. Scale independently in X and Y so each visible oval fits the same flap bounds. Top/far-edge hinge rotates upward; the base is fixed. The solid lid conceals the waistcoat and all pink washing water."
+}

@@ -1,0 +1,110 @@
+// Book behaviour: leaves, page turns, flaps. Reads `spreads`, `cover`, `acorn` from spreads.js.
+const n = spreads.length;
+const bookEl = document.getElementById('book');
+const pagesEl = document.getElementById('pages');
+const prevBtn = document.getElementById('prev'), nextBtn = document.getElementById('next');
+const pct = (o) => Object.entries(o).map(([k, v]) => `${k}:${v}%`).join(';');
+
+const leftInner = (s) => `
+  <p class="verse">${s.left.top}</p>
+  <div class="art"><img src="${s.dir}/left.png" alt="${s.alt.left}"></div>
+  <p class="verse">${s.left.bottom}</p>`;
+const rightInner = (s) => { const f = s.flap; return `
+  <p class="verse">${s.right.top}</p>
+  <div class="art">
+    <img src="${s.dir}/right-base.png" alt="${s.alt.right}">
+    <div class="flap-zone zone-${f.hinge}" style="${pct({ left: f.left, top: f.top, width: f.width, height: f.height })}">
+      <button class="flap hinge-${f.hinge}" type="button" aria-expanded="false" aria-label="${s.alt.flap}">
+        <span class="face front"><img src="${s.dir}/flap-front.png" alt="" style="${pct(f.front)}"><svg class="hint" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d="${f.outline}"/><path d="${f.outline}"/></svg></span>
+        <span class="face reverse"><img src="${s.dir}/flap-reverse.png" alt="" style="${pct(f.reverse)}"></span>
+      </button>
+    </div>
+  </div>
+  <p class="verse">${s.right.bottom}</p>`; };
+
+// Build the leaves once. Faces are filled lazily (only pages near the reader) to keep image loading light.
+const leaves = [];
+for (let i = 0; i <= n; i++) {
+  const el = document.createElement('div');
+  el.className = 'leaf'; el.dataset.i = i;
+  el.innerHTML = '<span class="side front"></span><span class="side back"></span>';
+  pagesEl.insertBefore(el, prevBtn);
+  leaves.push({ el, front: el.children[0], back: el.children[1], filled: false });
+}
+const cover0 = leaves[0];
+cover0.front.classList.add('outside');
+cover0.front.innerHTML = `
+  <span class="ribbon">${cover.subtitle}</span>
+  <img class="cover-art" src="pages/front-cover/cover.png" alt="Hedgehog stands with an axe and a log while Dog waters a seedling in a pot.">
+  <span class="cover-title">${cover.title}</span>
+  <span class="credits"><span>${cover.credits[0]}</span>${acorn}<span>${cover.credits[1]}</span></span>
+  <span class="open-hint">Tap to open</span>`;
+
+function ensure(i) {
+  const L = leaves[i]; if (!L || L.filled) return; L.filled = true;
+  if (i >= 1) {
+    L.front.innerHTML = `<article class="page right">${rightInner(spreads[i - 1])}</article>`;
+    const flap = L.front.querySelector('.flap');
+    flap.addEventListener('click', () => { const open = flap.classList.toggle('open'); flap.setAttribute('aria-expanded', String(open)); });
+  }
+  L.back.innerHTML = `<article class="page left">${i < n ? leftInner(spreads[i]) : ''}</article>`;
+}
+const zFor = (i) => (i <= current ? i + 1 : 100 - i);     // turned leaves stack up on the left, unturned down on the right
+
+// current = -1: shut on the front cover; current = k: spread k+1 is open (leaves 0..k are turned)
+let current = location.hash === '#open' ? 0 : /^#s(\d+)/.test(location.hash) ? +location.hash.match(/^#s(\d+)/)[1] - 1 : -1;
+let locked = false;
+
+let readyTimer;
+function showTurns(delay) {                          // corner tabs appear only once the page has settled, and vanish on use
+  clearTimeout(readyTimer);
+  [prevBtn, nextBtn].forEach((b) => b.classList.remove('ready'));
+  readyTimer = setTimeout(() => [prevBtn, nextBtn].forEach((b) => b.classList.add('ready')), delay);
+}
+function ui() {
+  bookEl.classList.toggle('closed', current < 0);
+  prevBtn.hidden = current < 0;
+  nextBtn.hidden = current >= n - 1;
+  const c = leaves[0].el;
+  if (current < 0) { c.setAttribute('role', 'button'); c.tabIndex = 0; c.setAttribute('aria-label', 'Open the book'); }
+  else { c.removeAttribute('role'); c.removeAttribute('tabindex'); c.removeAttribute('aria-label'); }
+  document.getElementById('indicator').textContent = current < 0 ? 'Front cover' : `Spread ${current + 1} of ${n}`;
+  for (let i = Math.max(0, current - 1); i <= Math.min(n, current + 3); i++) ensure(i);
+}
+function snap() {                                   // place every leaf instantly (first paint, deep links)
+  bookEl.classList.add('no-anim');
+  leaves.forEach((L, i) => { L.el.classList.toggle('turned', i <= current); L.el.style.zIndex = zFor(i); });
+  ui();
+  void bookEl.offsetWidth;
+  requestAnimationFrame(() => requestAnimationFrame(() => bookEl.classList.remove('no-anim')));
+}
+function turn(dir) {
+  if (locked) return;
+  if (dir > 0 && current < n - 1) {
+    const i = current + 1, L = leaves[i];
+    ensure(i);
+    const flap = L.front.querySelector('.flap');
+    if (flap) { flap.classList.remove('open'); flap.setAttribute('aria-expanded', 'false'); }   // don't carry an open flap across
+    L.el.style.zIndex = 200; L.el.classList.add('turned'); current = i;
+    setTimeout(() => { L.el.style.zIndex = zFor(i); }, 1200);
+  } else if (dir < 0 && current >= 0) {
+    const i = current, L = leaves[i];
+    L.el.style.zIndex = 200; L.el.classList.remove('turned'); current = i - 1;
+    setTimeout(() => { L.el.style.zIndex = zFor(i); }, 1200);
+  } else return;
+  locked = true; setTimeout(() => { locked = false; }, 700);
+  ui();
+  showTurns(1500);
+}
+nextBtn.onclick = () => turn(1);
+prevBtn.onclick = () => turn(-1);
+cover0.el.addEventListener('click', () => { if (current < 0) turn(1); });
+cover0.el.addEventListener('keydown', (e) => { if (current < 0 && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); turn(1); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
+let sx = null;                                       // swipe to turn
+pagesEl.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+pagesEl.addEventListener('touchend', (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 60) turn(dx < 0 ? 1 : -1); });
+
+snap();
+showTurns(500);
+if (/flap$/.test(location.hash) && current >= 0 && current < n) leaves[current + 1].front.querySelector('.flap').click();

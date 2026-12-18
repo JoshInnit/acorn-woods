@@ -27,7 +27,7 @@ Let's lift the flap and see!
 Badger's getting worried now,
 He was meeting Dog at eight.
 
-He's checking with all the neighbours
+He's checked with all the neighbours
 What's that behind Hedgehog's gate?
 
 ## 5

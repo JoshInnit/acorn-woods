@@ -60,7 +60,7 @@ const spreads = [
       flap: 'Open or close the garden gate'
     },
     left:  { top: 'Badger\'s getting worried now,', bottom: 'He was meeting Dog at eight.' },
-    right: { top: 'He\'s checking with all the neighbours', bottom: 'What\'s that behind Hedgehog\'s gate?' },
+    right: { top: 'He\'s checked with all the neighbours', bottom: 'What\'s that behind Hedgehog\'s gate?' },
     flap: {
       outline: 'M26.60 3.62 Q32.35 1.97 38.69 1.04 Q45.04 0.11 50.00 0.11 Q54.96 0.11 64.25 1.70 Q73.54 3.29 76.59 4.28 Q79.63 5.27 83.64 7.13 Q87.65 8.99 90.23 10.58 Q92.82 12.17 96.01 14.93 Q99.20 17.69 99.66 18.98 Q100.12 20.27 100.12 30.57 Q100.12 40.86 99.88 42.12 Q99.63 43.38 99.88 48.00 Q100.12 52.63 100.12 74.89 Q100.12 97.16 99.42 98.45 Q98.71 99.74 97.93 99.92 Q97.15 100.11 50.25 100.11 Q3.35 100.11 2.36 99.89 Q1.36 99.68 0.87 99.26 Q0.37 98.84 0.12 98.00 Q-0.12 97.16 0.12 83.72 Q0.37 70.27 0.12 62.29 Q-0.12 54.31 0.12 52.84 Q0.37 51.37 0.23 35.07 Q0.09 18.77 1.65 16.94 Q3.21 15.11 9.48 11.39 Q15.76 7.67 18.31 6.47 Q20.86 5.27 26.60 3.62 Z',
       hinge: 'right', left: 34.765625, top: 52.050781, width: 19.921875, height: 26.5625,

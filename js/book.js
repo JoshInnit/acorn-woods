@@ -1,3 +1,7 @@
+// Measure the real visible height (iOS Safari's vh/dvh can overshoot in landscape).
+function setVh(){ const h=(window.visualViewport?window.visualViewport.height:window.innerHeight); document.documentElement.style.setProperty('--vh',(h/100)+'px'); }
+setVh(); window.addEventListener('resize',setVh); window.addEventListener('orientationchange',()=>setTimeout(setVh,250));
+if(window.visualViewport) window.visualViewport.addEventListener('resize',setVh);
 // Book behaviour: leaves, page turns, flaps. Reads `spreads`, `cover`, `acorn` from spreads.js.
 const n = spreads.length;
 const bookEl = document.getElementById('book');

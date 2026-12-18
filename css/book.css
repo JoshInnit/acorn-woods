@@ -18,7 +18,7 @@ html {
   min-height: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
 }
 body {
-  min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
+  min-height: 100vh; min-height: 100dvh; min-height: calc(var(--vh, 1vh) * 100); display: grid; place-items: center;
   padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
   background: none; color: var(--ink);
   font-family: "EB Garamond", Georgia, serif; font-weight: 500;
@@ -28,7 +28,7 @@ body {
 .book {
   position: relative; container-type: inline-size;
   /* never wider than the screen, and never taller than it either (the book is ~half as tall as wide; ~96px left for the caption and iOS toolbars) */
-  width: min(92vw, 1280px, calc((100vh - 96px) * 1.9)); width: min(92vw, 1280px, calc((100dvh - 96px) * 1.9));
+  width: min(92vw, 1280px, calc((100vh - 96px) * 1.9)); width: min(92vw, 1280px, calc((100dvh - 96px) * 1.9)); width: min(92vw, 1280px, calc((var(--vh, 1vh) * 100 - 96px) * 1.9));
   transition: transform 1.2s cubic-bezier(.45, 0, .2, 1);
 }
 .book > * {

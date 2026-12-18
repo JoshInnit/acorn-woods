@@ -115,6 +115,22 @@ const spreads = [
       front:   { left: -13.116124, top: -17.71978, width: 132.497911, height: 136.263736 },
       reverse: { left: -14.601019, top: -15.506716, width: 134.550085, height: 121.123321 }
     }
+  },
+  {
+    dir: 'pages/page-8',
+    alt: {
+      left: 'Frog, Cat, Badger and Hedgehog get ready for a day at the seaside with bags and an umbrella.',
+      right: 'The four friends gather around Hedgehog\'s navy canvas holdall.',
+      flap: 'Open or close the holdall'
+    },
+    left:  { top: 'Frog is having a nice day out,', bottom: 'And Hedgehog\'s coming too.' },
+    right: { top: 'What\'s inside his hold-all?', bottom: 'A bucket, spade and shoe.' },
+    flap: {
+      outline: 'M96.25 40.34 Q98.12 53.47 98.79 58.94 Q99.46 64.41 99.73 68.32 Q100.00 72.23 99.93 76.47 Q99.85 80.70 99.51 83.60 Q99.17 86.49 98.47 89.23 Q97.77 91.96 97.22 93.35 Q96.67 94.75 95.22 96.30 Q93.78 97.86 92.20 98.55 Q90.62 99.25 88.12 99.62 Q85.62 100.00 49.69 100.00 Q13.75 100.00 11.25 99.62 Q8.75 99.25 7.04 98.28 Q5.33 97.32 4.02 95.28 Q2.71 93.25 1.77 89.87 Q0.83 86.49 0.42 81.99 Q-0.00 77.49 0.07 73.25 Q0.15 69.02 0.83 62.48 Q1.52 55.94 3.50 42.05 Q5.48 28.17 6.67 21.20 Q7.86 14.23 8.69 11.23 Q9.52 8.23 10.42 6.19 Q11.31 4.15 12.08 3.19 Q12.86 2.22 14.55 1.21 Q16.25 0.19 50.10 0.19 Q83.96 0.19 85.22 0.88 Q86.49 1.58 88.01 3.62 Q89.52 5.66 90.52 8.44 Q91.52 11.23 92.95 19.22 Q94.37 27.20 96.25 40.34 Z',
+      hinge: 'top', left: 29.296875, top: 60.9375, width: 31.25, height: 16.210938,
+      front:   { left: -5.0, top: -23.827392, width: 110.208333, height: 139.399625 },
+      reverse: { left: -3.705584, top: -12.106136, width: 107.411168, height: 123.217247 }
+    }
   }
 ];
 

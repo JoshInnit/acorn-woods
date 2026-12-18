@@ -1,0 +1,44 @@
+{
+  "baseCanvas": {
+    "width": 1536,
+    "height": 1024
+  },
+  "flapVisibleBounds": {
+    "x": 480,
+    "y": 525,
+    "width": 530,
+    "height": 410
+  },
+  "hinge": {
+    "edge": "top",
+    "transformOrigin": "50% 0%",
+    "angleOpenDegrees": 180
+  },
+  "front": {
+    "filename": "spread-07-flap-front.png",
+    "canvas": [
+      1586,
+      992
+    ],
+    "opaqueBounds": [
+      157,
+      129,
+      1197,
+      728
+    ]
+  },
+  "reverse": {
+    "filename": "spread-07-flap-reverse.png",
+    "canvas": [
+      1585,
+      992
+    ],
+    "opaqueBounds": [
+      172,
+      127,
+      1178,
+      819
+    ]
+  },
+  "notes": "Opaque bounds are x,y,width,height at alpha>128. Scale independently in X and Y so each visible gift silhouette fits the same flap bounds. Top-edge paper hinge rotates upward; the base is fixed. The opaque gift completely conceals the tin. Reverse artwork is oriented as seen when open, with bow lobes at bottom."
+}

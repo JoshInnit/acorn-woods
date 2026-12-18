@@ -44,6 +44,7 @@
     setTimeout(() => {
       wrap.remove();
       wrapped = false;
+      try { localStorage.setItem(PRESENT_KEY, '1'); } catch (e) {}
       bookEl.classList.remove('wrapped');
       caption.textContent = 'Front cover';
       showTurns(300);

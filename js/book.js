@@ -58,8 +58,13 @@ const zFor = (i) => (i <= current ? i + 1 : 100 - i);     // turned leaves stack
 // current = -1: shut on the front cover; current = k: spread k+1 is open (leaves 0..k are turned)
 let current = location.hash === '#open' ? 0 : /^#s(\d+)/.test(location.hash) ? +location.hash.match(/^#s(\d+)/)[1] - 1 : -1;
 let locked = false;
-// The book starts gift-wrapped (js/wrap.js unwraps it). Deep links and #unwrapped skip the wrapping; #wrapped forces it.
-let wrapped = location.hash === '#wrapped' || !(location.hash === '#open' || location.hash === '#unwrapped' || /^#s\d/.test(location.hash));
+// The book starts gift-wrapped (js/wrap.js unwraps it) until the present has been opened once on this device.
+// Deep links and #unwrapped skip the wrapping; #wrapped forces it; #reset forgets that it was opened.
+const PRESENT_KEY = 'acornPresentOpened';                  // remembered in localStorage once the present has been opened
+const presentSeen = () => { try { return localStorage.getItem(PRESENT_KEY) === '1'; } catch (e) { return false; } };
+if (location.hash === '#reset') { try { localStorage.removeItem(PRESENT_KEY); } catch (e) {} }
+let wrapped = location.hash === '#wrapped' || location.hash === '#reset' ||
+  !(location.hash === '#open' || location.hash === '#unwrapped' || /^#s\d/.test(location.hash) || presentSeen());
 
 let readyTimer;
 function showTurns(delay) {                          // corner tabs appear only once the page has settled, and vanish on use

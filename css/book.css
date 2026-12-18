@@ -156,16 +156,26 @@ body {
 .book.at-back .frame { opacity: 0; }
 .leaf > .back.cover-back {
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  padding: 3cqw 3.4cqw 3.4cqw 2.6cqw; gap: 1.2cqw;
+  padding: 2.4cqw 3cqw 2.6cqw 2.6cqw; gap: .9cqw;
   box-shadow: 0 24px 50px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.35), inset -4px 0 6px -2px rgba(0,0,0,.18);
 }
-.bc-head { display: flex; flex-direction: column; align-items: center; gap: .2cqw; }
-.bc-series { font: 400 4.2cqw/1 "IM Fell English", Georgia, serif; color: var(--accent); }
-.bc-acorn { width: 8cqw; height: auto; opacity: .9; margin-top: -.4cqw; }
-.bc-blurb { display: flex; flex-direction: column; font: 500 2.1cqw/1.4 "EB Garamond", Georgia, serif; color: var(--ink); min-height: 8cqw; justify-content: center; }
-.bc-more { font: 500 1.55cqw/1 "EB Garamond", Georgia, serif; color: var(--ink); }
-.bc-shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: .9cqw; width: 82%; }
+.bc-head { display: flex; flex-direction: column; align-items: center; gap: .1cqw; }
+.bc-series { font: 400 3.5cqw/1 "IM Fell English", Georgia, serif; color: var(--accent); }
+.bc-acorn { width: 5.6cqw; height: auto; opacity: .9; }
+.bc-blurb { display: flex; flex-direction: column; font: 500 1.62cqw/1.3 "EB Garamond", Georgia, serif; color: var(--ink); margin: .4cqw 0 .2cqw; }
+.bc-blurb .gap { height: .9cqw; }
+.bc-more { font: 500 1.35cqw/1 "EB Garamond", Georgia, serif; color: var(--ink); margin-top: .3cqw; }
+.bc-shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: .7cqw; width: 66%; }
 .bc-shelf img { width: 100%; height: auto; display: block; border-radius: 3px; background: #fffdf4; box-shadow: 0 1px 3px rgba(60,40,10,.35); }
-.bc-foot { position: relative; width: 100%; flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: space-between; }
-.bc-group { width: 70%; height: auto; display: block; margin-left: -1.2cqw; margin-bottom: -1.6cqw; }
-.bc-barcode { width: 15cqw; height: 5.4cqw; display: block; object-fit: fill; background: #fff; padding: .5cqw; border-radius: 2px; margin-bottom: 0; }
+.bc-base { width: 100%; margin-top: auto; display: grid; grid-template-columns: 14.5cqw minmax(0, 1fr) 12.5cqw; align-items: end; gap: 1cqw; }
+.bc-pub { display: flex; flex-direction: column; gap: .5cqw; text-align: left; font: 500 .85cqw/1.28 "EB Garamond", Georgia, serif; color: #4a4338; }
+.bc-pub .pub-name { font-weight: 600; font-size: 1cqw; letter-spacing: .01em; }
+.bc-group { width: calc(100% + 5.5cqw); max-width: none; height: auto; display: block; justify-self: center; margin: 0 -2.75cqw -1cqw; }
+.bc-code { display: flex; flex-direction: column; align-items: stretch; gap: .35cqw; text-align: right; }
+.bc-price { font: 600 1.25cqw/1 "EB Garamond", Georgia, serif; color: var(--ink); }
+.bc-barcode { width: 100%; height: auto; display: block; background: #fff; padding: .4cqw; border-radius: 2px; }
+.bc-warning { font: 500 .72cqw/1.25 "EB Garamond", Georgia, serif; color: #4a4338; text-align: left; }
+/* on the back cover the previous-page tab moves to the top-left corner, leaving the bottom-left free for the publishing info */
+.book.at-back .turn.prev { top: 0; bottom: auto; }
+.book.at-back .turn.prev::before { transform-origin: top left; clip-path: polygon(0 0, 100% 0, 0 100%); background: linear-gradient(315deg, #fffbe8 0%, var(--cover) 42%, var(--cover-dark) 100%); }
+.book.at-back .turn.prev::after { bottom: auto; top: .5cqw; }

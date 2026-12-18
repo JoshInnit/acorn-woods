@@ -54,13 +54,15 @@ function ensure(i) {
   L.back.classList.add('cover-back');                    // the last leaf's reverse is the back cover
   L.back.innerHTML = `
     <span class="bc-head"><span class="bc-series">${backCover.series}</span><img class="bc-acorn" src="pages/back-cover/acorn-logo.png" alt=""></span>
-    <span class="bc-blurb">${backCover.blurb.map((l) => `<span>${l}</span>`).join('')}</span>
+    <span class="bc-blurb">${backCover.blurb.map((l) => l ? `<span>${l}</span>` : '<span class="gap"></span>').join('')}</span>
     <span class="bc-more">${backCover.moreTitles}</span>
     <span class="bc-shelf">${backCover.minis.map((m) => `<img src="pages/back-cover/minis/${m}.png" alt="${m.replace(/-/g, ' ')}">`).join('')}</span>
-    <span class="bc-foot">
+    <span class="bc-base">
+      <span class="bc-pub">${backCover.publisher.left.map((l, i) => `<span class="${i ? '' : 'pub-name'}">${l}</span>`).join('')}</span>
       <img class="bc-group" src="pages/back-cover/group-shot.png" alt="Frog, Cat, Fox, Mole, Rabbit, Bear, Hedgehog, Badger, Mouse, Pig, Squirrel and Hare gathered together in Acorn Wood.">
-      <img class="bc-barcode" src="${backCover.barcode}" alt="Barcode">
-    </span>`;
+      <span class="bc-code"><span class="bc-price">${backCover.publisher.price}</span><img class="bc-barcode" src="${backCover.barcode}" alt="Barcode"><span class="bc-warning">${backCover.publisher.warning}</span></span>
+    </span>
+  </span>`;
 }
 const zFor = (i) => (i <= current ? i + 1 : 100 - i);     // turned leaves stack up on the left, unturned down on the right
 

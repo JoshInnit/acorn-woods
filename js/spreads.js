@@ -143,11 +143,23 @@ const acorn = `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke
 // Back cover: blurb lines, the "more titles" shelf (swap files in pages/back-cover/minis to change a title), barcode image.
 const backCover = {
   series: 'Tales from Acorn Blood',
-  blurb: ['Blurb to come.'],
+  blurb: [
+    'Welcome to Acorn Blood,', 'where Dog has come round for tea.', 'But he\'s eaten all the biscuits,', 'and Hedgehog has had quite enough.',
+    '', 'Can you help Badger find his missing friend?', 'Lift the flaps to find out!'
+  ],
   moreTitles: 'More titles in the Acorn Blood series:',
   minis: [
     'foxs-box', 'rabbits-final-nap', 'hide-the-powder-pig', 'cats-chemicals', 'squirrels-frozen-friend',
     'mole-turns-a-blind-eye', 'badgers-body-bag', 'post-mortem-bear', 'frogs-day-in-court', 'hares-new-address'
   ],
-  barcode: 'pages/back-cover/barcode-placeholder.svg'    // swap for the supplied barcode image
+  barcode: 'pages/back-cover/barcode.png',
+  publisher: {                                           // small print: left column; price + warning sit around the barcode
+    left: [
+      'MacKillan Children\'s Books',
+      'All rights reserved. All wrongs concealed.',
+      'No animals were harmed in the making of this book. Dog was unavailable for comment.'
+    ],
+    price: 'UK £6.66',
+    warning: 'Not suitable for children under 216 months.'
+  }
 };

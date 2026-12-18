@@ -54,6 +54,8 @@ const zFor = (i) => (i <= current ? i + 1 : 100 - i);     // turned leaves stack
 // current = -1: shut on the front cover; current = k: spread k+1 is open (leaves 0..k are turned)
 let current = location.hash === '#open' ? 0 : /^#s(\d+)/.test(location.hash) ? +location.hash.match(/^#s(\d+)/)[1] - 1 : -1;
 let locked = false;
+// The book starts gift-wrapped (js/wrap.js unwraps it). Deep links and #unwrapped skip the wrapping; #wrapped forces it.
+let wrapped = location.hash === '#wrapped' || !(location.hash === '#open' || location.hash === '#unwrapped' || /^#s\d/.test(location.hash));
 
 let readyTimer;
 function showTurns(delay) {                          // corner tabs appear only once the page has settled, and vanish on use
@@ -79,7 +81,7 @@ function snap() {                                   // place every leaf instantl
   requestAnimationFrame(() => requestAnimationFrame(() => bookEl.classList.remove('no-anim')));
 }
 function turn(dir) {
-  if (locked) return;
+  if (locked || wrapped) return;
   if (dir > 0 && current < n - 1) {
     const i = current + 1, L = leaves[i];
     ensure(i);
@@ -106,5 +108,5 @@ pagesEl.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { 
 pagesEl.addEventListener('touchend', (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 60) turn(dx < 0 ? 1 : -1); });
 
 snap();
-showTurns(500);
+if (!wrapped) showTurns(500);
 if (/flap$/.test(location.hash) && current >= 0 && current < n) leaves[current + 1].front.querySelector('.flap').click();

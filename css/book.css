@@ -78,17 +78,20 @@ body {
 .leaf > .back::after  { right: 0; background: linear-gradient(270deg, var(--cover-edge), var(--cover-dark)); }
 .leaf > .front > .page { position: absolute; left: calc(var(--gap) / 2); top: var(--lip); width: var(--pw); }
 .leaf > .back  > .page { position: absolute; left: var(--lip); top: var(--lip); width: var(--pw); }
-/* cover furniture: ribbon, art, title, credits (all live text) */
+/* cover furniture: title scroll, art, title, credits (text is live HTML) */
 .leaf > .front.outside {
   display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center;
   padding: 3.2cqw 2.6cqw 3.4cqw 3.2cqw;
 }
-.ribbon {
-  position: relative; width: 86%; padding: 1.1cqw 4cqw; color: #4b2b40;
-  font: 500 1.75cqw/1.2 "EB Garamond", Georgia, serif; letter-spacing: .02em;
-  background: linear-gradient(100deg, #c9a24a, #f2dc93 30%, #d9b45a 55%, #f0d78a 80%, #c49b42);
-  clip-path: polygon(0 18%, 7% 18%, 7% 0, 93% 0, 93% 18%, 100% 18%, 94% 62%, 100% 100%, 93% 100%, 93% 82%, 7% 82%, 7% 100%, 0 100%, 6% 62%);
-  filter: drop-shadow(0 1px 0 rgba(120,80,20,.4));
+/* Title scroll: painted banner art with live text on top. Nudge the text with the three --scroll-* variables. */
+.scroll {
+  --scroll-text-x: 0cqw; --scroll-text-y: -.6cqw; --scroll-text-size: 1.9cqw;
+  position: relative; display: block; width: 72%; margin: -2.4cqw 0 -3cqw; flex: none;
+}
+.scroll img { display: block; width: 100%; height: auto; }
+.scroll-text {
+  position: absolute; left: 12%; right: 12%; top: 38%; transform: translate(var(--scroll-text-x), calc(-50% + var(--scroll-text-y)));
+  text-align: center; font: 500 var(--scroll-text-size)/1.1 "EB Garamond", Georgia, serif; letter-spacing: .02em; color: #5a3320;
 }
 .cover-art { width: 96%; height: auto; display: block; margin: -.5cqw 0; }
 .cover-title { font: 400 5.3cqw/1 "IM Fell English", Georgia, serif; color: var(--accent); }

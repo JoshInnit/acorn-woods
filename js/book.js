@@ -34,7 +34,11 @@ for (let i = 0; i <= n; i++) {
 const cover0 = leaves[0];
 cover0.front.classList.add('outside');
 cover0.front.innerHTML = `
-  <span class="scroll"><img src="pages/front-cover/scroll.png" alt=""><span class="scroll-text">${cover.subtitle}</span></span>
+  <span class="scroll"><img src="pages/front-cover/scroll.png" alt="">
+        <svg class="scroll-svg" viewBox="0 0 2172 724" role="img" aria-label="${cover.series}">
+          <path id="scrollArc" d="M400 356 Q1086 236 1772 356" fill="none"/>
+          <text><textPath href="#scrollArc" startOffset="50%" text-anchor="middle">${cover.series}</textPath></text>
+        </svg></span>
   <img class="cover-art" src="pages/front-cover/cover.png" alt="Hedgehog stands with an axe and a log while Dog waters a seedling in a pot.">
   <span class="cover-title">${cover.title}</span>
   <span class="credits"><span>${cover.credits[0]}</span>${acorn}<span>${cover.credits[1]}</span></span>

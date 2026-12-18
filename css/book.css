@@ -27,8 +27,8 @@ body {
 /* ---------- Book: thick board cover with a lip, two boards, hinge groove at the spine ---------- */
 .book {
   position: relative; container-type: inline-size;
-  /* never wider than the screen, and never taller than it either (the book is ~half as tall as wide; ~70px left for the caption) */
-  width: min(96vw, 1280px, calc((100vh - 70px) * 1.95)); width: min(96vw, 1280px, calc((100dvh - 70px) * 1.95));
+  /* never wider than the screen, and never taller than it either (the book is ~half as tall as wide; ~96px left for the caption and iOS toolbars) */
+  width: min(92vw, 1280px, calc((100vh - 96px) * 1.9)); width: min(92vw, 1280px, calc((100dvh - 96px) * 1.9));
   transition: transform 1.2s cubic-bezier(.45, 0, .2, 1);
 }
 .book > * {

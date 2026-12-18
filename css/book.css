@@ -12,11 +12,15 @@
   --desk: #2a2522;            /* dark table, as in the reference photo */
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--desk); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }   /* dark behind the notch / safe areas; stop iOS inflating text in landscape */
+html {
+  /* one continuous backdrop for the whole screen, notch/safe areas included (a separate flat colour there showed as dark side bands) */
+  background: var(--desk) radial-gradient(ellipse at 50% 40%, #3a322d, var(--desk) 70%) fixed;
+  min-height: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
 body {
   min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
   padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
-  background: radial-gradient(ellipse at 50% 40%, #3a322d, var(--desk) 70%); color: var(--ink);
+  background: none; color: var(--ink);
   font-family: "EB Garamond", Georgia, serif; font-weight: 500;
 }
 

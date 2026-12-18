@@ -1,0 +1,69 @@
+/* Christmas gift-wrap intro (see js/wrap.js). Pure CSS/SVG. */
+.book.wrapped .turn { display: none; }
+.stage:has(.book.wrapped) .nav { margin-top: 34px; }
+.book.wrapped .leaf { pointer-events: none; }
+
+.wrap {
+  position: absolute; z-index: 500; left: calc(50% - 1.4cqw); right: -2.4cqw; top: -1.8cqw; bottom: -1.8cqw;
+  padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  --rib: 6cqw;                                           /* ribbon width */
+}
+.wrap:focus-visible { outline: 3px solid #f2d46a; outline-offset: 6px; }
+.wrap.going { pointer-events: none; }
+
+/* paper: one full-size sheet drawn twice, each copy clipped to a half, so the pattern runs unbroken across the seam */
+.paper {
+  position: absolute; inset: 0; border-radius: 8px;
+  background-color: #b3222d;
+  background-image:
+    linear-gradient(115deg, rgba(255,255,255,.10) 0 2%, transparent 2% 38%, rgba(0,0,0,.08) 38.4% 39%, transparent 39% 71%, rgba(255,255,255,.08) 71% 72%, transparent 72%),
+    linear-gradient(180deg, rgba(255,255,255,.08), rgba(0,0,0,.14)),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g stroke='%23f7ebc9' stroke-width='2.2' stroke-linecap='round' fill='none' opacity='.9'><g transform='translate(28 28)'><path d='M0-9V9M-8-4.5L8 4.5M-8 4.5L8-4.5'/></g><g transform='translate(88 88)'><path d='M0-9V9M-8-4.5L8 4.5M-8 4.5L8-4.5'/></g></g><g transform='translate(88 30)'><ellipse cx='-6' cy='2' rx='8' ry='3.6' transform='rotate(-30 -6 2)' fill='%23346b3a'/><ellipse cx='6' cy='2' rx='8' ry='3.6' transform='rotate(30 6 2)' fill='%232c5c33'/><circle cx='0' cy='4' r='3.1' fill='%23f2d46a'/></g><g transform='translate(28 90)'><ellipse cx='-6' cy='2' rx='8' ry='3.6' transform='rotate(-30 -6 2)' fill='%23346b3a'/><ellipse cx='6' cy='2' rx='8' ry='3.6' transform='rotate(30 6 2)' fill='%232c5c33'/><circle cx='0' cy='4' r='3.1' fill='%23f2d46a'/></g><circle cx='60' cy='60' r='2.4' fill='%23f7ebc9' opacity='.85'/></svg>");
+  background-size: auto, auto, 9cqw 9cqw;
+  box-shadow: 0 24px 50px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.25);
+  transition: transform .95s cubic-bezier(.55, 0, .85, .35) .55s, opacity .3s ease 1.35s;
+}
+.paper.l { clip-path: inset(0 50% 0 0); transform-origin: 0 100%; }
+.paper.r { clip-path: inset(0 0 0 50%); transform-origin: 100% 100%; }
+.paper::after {                                           /* horizontal ribbon, split across the two halves */
+  content: ""; position: absolute; left: 0; right: 0; top: calc(50% - var(--rib) / 2); height: var(--rib);
+  background: linear-gradient(180deg, #b9892a, #f4dc8a 22%, #d9b04a 52%, #a97a22);
+  box-shadow: 0 1px 2px rgba(0,0,0,.35); transition: opacity .35s ease .3s;
+}
+.rib.v {                                                  /* vertical ribbon */
+  position: absolute; left: calc(50% - var(--rib) / 2); width: var(--rib); top: 0; bottom: 0; transform-origin: 50% 0;
+  background: linear-gradient(90deg, #b9892a, #f4dc8a 22%, #d9b04a 52%, #a97a22);
+  box-shadow: 1px 0 2px rgba(0,0,0,.35); transition: transform .5s ease .25s, opacity .3s ease .5s;
+}
+.bow {
+  position: absolute; left: 50%; top: 50%; width: 24cqw; transform: translate(-50%, -62%);
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,.4)); animation: bowSway 3.2s ease-in-out infinite;
+  transition: transform .7s cubic-bezier(.4, -.5, .7, .4), opacity .45s ease .25s;
+}
+.bow svg { display: block; width: 100%; height: auto; }
+.tag {
+  position: absolute; left: 50%; top: 50%; width: 15cqw; padding: 1.6cqw .8cqw 1.1cqw; text-align: center;
+  background: #f6ecd0; border-radius: 3px 3px 8px 8px; transform: translate(4cqw, 4cqw) rotate(9deg); transform-origin: 20% 0;
+  clip-path: polygon(14% 0, 86% 0, 100% 18%, 100% 100%, 0 100%, 0 18%);
+  box-shadow: 0 3px 8px rgba(0,0,0,.4); animation: tagSwing 3.6s ease-in-out infinite;
+  transition: transform .6s ease-in .1s, opacity .4s ease .2s;
+}
+.tag-hole { position: absolute; left: 50%; top: .55cqw; width: 1.2cqw; height: 1.2cqw; margin-left: -.6cqw; border-radius: 50%; background: #b3222d; box-shadow: inset 0 1px 1px rgba(0,0,0,.5); }
+.tag-text { font: 400 2.1cqw/1.1 "IM Fell English", Georgia, serif; color: #7b1e27; }
+
+/* unwrap sequence: bow + tag lift away, ribbon retracts, the two halves of the paper fall open */
+.wrap.going .bow { transform: translate(-50%, -62%) translateY(-16cqw) rotate(22deg) scale(1.12); opacity: 0; animation: none; }
+.wrap.going .tag { transform: translate(8cqw, 14cqw) rotate(40deg); opacity: 0; animation: none; }
+.wrap.going .rib.v { transform: scaleY(0); opacity: 0; }
+.wrap.going .paper::after { opacity: 0; }
+.wrap.going .paper.l { transform: translateX(-118%) rotate(-9deg); opacity: 0; }
+.wrap.going .paper.r { transform: translateX(118%) rotate(9deg); opacity: 0; }
+
+@keyframes bowSway { 50% { transform: translate(-50%, -62%) rotate(2.2deg); } }
+@keyframes tagSwing { 50% { transform: translate(4cqw, 4cqw) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .bow, .tag { animation: none; }
+  .paper, .rib.v, .bow, .tag, .paper::after { transition-duration: 0s !important; transition-delay: 0s !important; }
+}
+
+body { overflow-x: hidden; }                              /* the paper halves fly past the viewport edge */

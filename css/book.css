@@ -90,12 +90,14 @@ body {
 .leaf > .front > .page { position: absolute; left: calc(var(--gap) / 2); top: var(--lip); width: var(--pw); }
 .leaf > .back  > .page { position: absolute; left: var(--lip); top: var(--lip); width: var(--pw); }
 /* cover furniture: title scroll, art, title, credits (text is live HTML) */
-.leaf > .front.outside, .cover-face {
+.leaf > .front.outside, .cover-inner {
   display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center;
   padding: 3.2cqw 2.6cqw 5.2cqw 3.2cqw;
 }
-/* a cover shown standalone (bookshelf tile): one square board with the same furniture */
-.cover-face { container-type: inline-size; aspect-ratio: 1; background: var(--cover-mid); border-radius: 4px 14px 14px 4px; box-shadow: 0 14px 28px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.35); }
+/* a cover shown standalone (bookshelf tile): a square board. The furniture is sized in cqw of the whole open book (two pages wide),
+   so it is laid out in a 200% box and scaled to half, which keeps it identical to the reader's cover at any size. */
+.cover-face { position: relative; overflow: hidden; aspect-ratio: 1; background: var(--cover-mid); border-radius: 4px 14px 14px 4px; box-shadow: 0 14px 28px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.35); }
+.cover-inner { position: absolute; left: 0; top: 0; width: 200%; height: 200%; transform: scale(.5); transform-origin: 0 0; container-type: inline-size; }
 /* Title scroll: painted banner art with live text curved along its upper arc (SVG textPath, so it stays real text).
    The --scroll-* variables are in SVG user units (the art is 2172 x 724): nudge x/y, change the size. */
 .scroll {

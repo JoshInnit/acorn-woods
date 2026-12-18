@@ -1,0 +1,24 @@
+# Keeps books/index.js (the bookshelf) in step with the folders under books/.
+# On every push to main: regenerate it, and commit it back if it changed (GitHub Pages then redeploys).
+name: Update bookshelf
+on:
+  push:
+    branches: [main]
+    paths: ['books/**']
+permissions:
+  contents: write
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build_index.py
+      - name: Commit if changed
+        run: |
+          if ! git diff --quiet -- books/index.js; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add books/index.js
+            git commit -m "Update bookshelf index"
+            git push
+          fi

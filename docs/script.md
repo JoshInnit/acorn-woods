@@ -42,7 +42,7 @@ Hedgehog's been out digging,
 He's had a lot to do.
 
 What's behind the wheelbarrow?
-A flowerbed that's new!
+A flowerbed? That's new!
 
 ## 7
 Cat has come to visit,

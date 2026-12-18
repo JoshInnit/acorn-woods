@@ -1,0 +1,44 @@
+{
+  "baseCanvas": {
+    "width": 1536,
+    "height": 1024
+  },
+  "flapVisibleBounds": {
+    "x": 778,
+    "y": 171,
+    "width": 520,
+    "height": 658
+  },
+  "hinge": {
+    "edge": "left",
+    "transformOrigin": "0% 50%",
+    "angleOpenDegrees": -180
+  },
+  "front": {
+    "filename": "spread-02-flap-front.png",
+    "canvas": [
+      1115,
+      1411
+    ],
+    "opaqueBounds": [
+      87,
+      75,
+      941,
+      1270
+    ]
+  },
+  "reverse": {
+    "filename": "spread-02-flap-reverse.png",
+    "canvas": [
+      1115,
+      1410
+    ],
+    "opaqueBounds": [
+      86,
+      74,
+      943,
+      1271
+    ]
+  },
+  "notes": "Opaque bounds are x,y,width,height at alpha>128. Fit both curtain faces into the same visible bounds using independent X and Y scaling. The left vertical hinge swings into the empty area left of the window, like a paper flap. Window frame and Bear remain fixed. Reverse art is already in its final open-view orientation."
+}

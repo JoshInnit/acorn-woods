@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2a2522">
+  <title>Tales from Acorn Blood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IM+Fell+English&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/book.css?v=4">
+  <link rel="stylesheet" href="css/flaps.css?v=4">
+</head>
+<body>
+  <div class="rotate" role="status">
+    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="20" y="6" width="24" height="44" rx="4"/><path d="M29 44h6"/>
+      <path d="M8 48c4 8 12 12 22 10M24 58l6 0 0-6"/>
+    </svg>
+    <p>Please turn your phone around to start reading this book.</p>
+  </div>
+
+  <div class="stage">
+    <a class="shelf-link" href="./">&lsaquo; Bookshelf</a>
+    <div class="book closed" id="book">
+      <div class="frame"></div>
+      <div class="pages" id="pages">
+        <button class="turn prev" id="prev" type="button" aria-label="Previous page" hidden></button>
+        <button class="turn next" id="next" type="button" aria-label="Next page"></button>
+      </div>
+    </div>
+    <p class="nav" id="indicator" aria-live="polite"></p>
+  </div>
+  <script src="js/common.js?v=4"></script>
+  <script>
+    // The book is chosen by ?book=<slug>; its content lives in books/<slug>/book.js
+    const wanted = new URLSearchParams(location.search).get('book');
+    loadScripts(/^[a-z0-9-]+$/.test(wanted || '') ? ['books/' + wanted + '/book.js', 'js/book.js?v=4'] : ['js/book.js?v=4'], () => {});
+  </script>
+</body>
+</html>

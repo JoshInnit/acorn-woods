@@ -1,4 +1,5 @@
-// Book content: one entry per spread, plus the cover. Add a spread by appending to `spreads`.
+(function () {
+// Hedgehog's Hatchet. Book content: one entry per spread, plus the cover. Add a spread by appending to `spreads`.
 // Flap geometry (percent of the 3:2 art area) comes from each page's placement.json;
 // `outline` is traced from the flap front by tools/trace_flap.py (also saved as pages/page-N/outline.path).
 // One entry per spread. Flap geometry (percent of the 3:2 art area) comes from each page's placement.json.
@@ -136,9 +137,9 @@ const spreads = [
 
 const cover = {
   title: "Hedgehog's Hatchet", series: 'Tales from Acorn Blood',
+  alt: 'Hedgehog stands with an axe and a log while Dog waters a seedling in a pot.',
   credits: ['Ghoulia Donaldson', 'Axe Scheffler']
 };
-const acorn = `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14c0-4 4-6 9-6s9 2 9 6z"/><path d="M16 8V5M9 14c1 7 5 11 7 12 2-1 6-5 7-12M13 17c1 3 2 5 3 6"/><path d="M5 22c3 0 5-2 6-4M27 22c-3 0-5-2-6-4"/></svg>`;
 
 // Back cover: blurb lines, the "more titles" shelf (swap files in pages/back-cover/minis to change a title), barcode image.
 const backCover = {
@@ -163,3 +164,6 @@ const backCover = {
     warning: 'Not suitable for children under 216 months.'
   }
 };
+
+registerBook('hedgehogs-hatchet', { order: 1, spreads, cover, backCover });
+})();

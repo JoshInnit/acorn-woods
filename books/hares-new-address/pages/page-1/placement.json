@@ -1,0 +1,44 @@
+{
+  "baseCanvas": {
+    "width": 1536,
+    "height": 1024
+  },
+  "flapVisibleBounds": {
+    "x": 665,
+    "y": 437,
+    "width": 350,
+    "height": 350
+  },
+  "hinge": {
+    "edge": "left",
+    "transformOrigin": "0% 50%",
+    "angleOpenDegrees": -180
+  },
+  "front": {
+    "filename": "spread-01-flap-front.png",
+    "canvas": [
+      1536,
+      1024
+    ],
+    "opaqueBounds": [
+      332,
+      72,
+      850,
+      862
+    ]
+  },
+  "reverse": {
+    "filename": "spread-01-flap-reverse.png",
+    "canvas": [
+      1536,
+      1024
+    ],
+    "opaqueBounds": [
+      332,
+      72,
+      851,
+      863
+    ]
+  },
+  "notes": "Opaque bounds are x,y,width,height at alpha>128. Scale independently in X and Y so both faces fit the same circular visible bounds. Left-side vertical hinge rotates the door outwards into the clear space to its left. Reverse artwork is oriented as seen fully open, latch on left and hinge detail on right. Base and Hare remain fixed."
+}

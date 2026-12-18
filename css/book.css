@@ -89,10 +89,12 @@ body {
 .leaf > .front > .page { position: absolute; left: calc(var(--gap) / 2); top: var(--lip); width: var(--pw); }
 .leaf > .back  > .page { position: absolute; left: var(--lip); top: var(--lip); width: var(--pw); }
 /* cover furniture: title scroll, art, title, credits (text is live HTML) */
-.leaf > .front.outside {
+.leaf > .front.outside, .cover-face {
   display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center;
   padding: 3.2cqw 2.6cqw 5.2cqw 3.2cqw;
 }
+/* a cover shown standalone (bookshelf tile): one square board with the same furniture */
+.cover-face { container-type: inline-size; aspect-ratio: 1; background: var(--cover-mid); border-radius: 4px 14px 14px 4px; box-shadow: 0 14px 28px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.35); }
 /* Title scroll: painted banner art with live text curved along its upper arc (SVG textPath, so it stays real text).
    The --scroll-* variables are in SVG user units (the art is 2172 x 724): nudge x/y, change the size. */
 .scroll {
@@ -143,6 +145,9 @@ body {
 }
 
 /* ---------- Caption ---------- */
+.shelf-link { position: fixed; top: max(8px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); z-index: 500; color: #f4ebc3; opacity: .7; font: 500 .85rem/1 "EB Garamond", Georgia, serif; text-decoration: none; }
+.shelf-link:hover, .shelf-link:focus-visible { opacity: 1; text-decoration: underline; }
+.bc-tbc { margin: auto 0; font: 400 3cqw/1.2 "IM Fell English", Georgia, serif; color: var(--accent); }
 .nav { color: #f4ebc3; margin-top: 10px; text-align: center; font-size: clamp(.8rem, 2.2vh, 1.05rem); opacity: .8; }
 .stage { display: flex; flex-direction: column; align-items: center; }
 

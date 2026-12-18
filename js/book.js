@@ -2,7 +2,13 @@
 function setVh(){ const h=(window.visualViewport?window.visualViewport.height:window.innerHeight); document.documentElement.style.setProperty('--vh',(h/100)+'px'); }
 setVh(); window.addEventListener('resize',setVh); window.addEventListener('orientationchange',()=>setTimeout(setVh,250));
 if(window.visualViewport) window.visualViewport.addEventListener('resize',setVh);
-// Book behaviour: leaves, page turns, flaps. Reads `spreads`, `cover`, `acorn` from spreads.js.
+// Reader behaviour: leaves, page turns, flaps. The book comes from books/<slug>/book.js (?book=<slug>); see js/common.js.
+const slug = new URLSearchParams(location.search).get('book');
+const BOOK = BOOKS[slug];
+if (!BOOK) { document.querySelector('.stage').innerHTML = '<p class="nav">That book isn\'t on the shelf. <a href="./">Back to the bookshelf</a></p>'; throw new Error('Unknown book: ' + slug); }
+const base = `books/${slug}/`;
+const { spreads, cover, backCover } = BOOK;
+document.title = cover.title;
 const n = spreads.length;
 const bookEl = document.getElementById('book');
 const pagesEl = document.getElementById('pages');
@@ -11,16 +17,16 @@ const pct = (o) => Object.entries(o).map(([k, v]) => `${k}:${v}%`).join(';');
 
 const leftInner = (s) => `
   <p class="verse">${s.left.top}</p>
-  <div class="art"><img src="${s.dir}/left.png" alt="${s.alt.left}"></div>
+  <div class="art"><img src="${base}${s.dir}/left.png" alt="${s.alt.left}"></div>
   <p class="verse">${s.left.bottom}</p>`;
 const rightInner = (s) => { const f = s.flap; return `
   <p class="verse">${s.right.top}</p>
   <div class="art">
-    <img src="${s.dir}/right-base.png" alt="${s.alt.right}">
+    <img src="${base}${s.dir}/right-base.png" alt="${s.alt.right}">
     <div class="flap-zone zone-${f.hinge}" style="${pct({ left: f.left, top: f.top, width: f.width, height: f.height })}">
       <button class="flap hinge-${f.hinge}" type="button" aria-expanded="false" aria-label="${s.alt.flap}">
-        <span class="face front"><img src="${s.dir}/flap-front.png" alt="" style="${pct(f.front)}"><svg class="hint" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d="${f.outline}"/><path d="${f.outline}"/></svg></span>
-        <span class="face reverse"><img src="${s.dir}/flap-reverse.png" alt="" style="${pct(f.reverse)}"></span>
+        <span class="face front"><img src="${base}${s.dir}/flap-front.png" alt="" style="${pct(f.front)}"><svg class="hint" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d="${f.outline}"/><path d="${f.outline}"/></svg></span>
+        <span class="face reverse"><img src="${base}${s.dir}/flap-reverse.png" alt="" style="${pct(f.reverse)}"></span>
       </button>
     </div>
   </div>
@@ -37,15 +43,7 @@ for (let i = 0; i <= n; i++) {
 }
 const cover0 = leaves[0];
 cover0.front.classList.add('outside');
-cover0.front.innerHTML = `
-  <span class="scroll"><img src="pages/front-cover/scroll.png" alt="">
-        <svg class="scroll-svg" viewBox="0 0 2172 724" role="img" aria-label="${cover.series}">
-          <path id="scrollArc" d="M400 356 Q1086 236 1772 356" fill="none"/>
-          <text><textPath href="#scrollArc" startOffset="50%" text-anchor="middle">${cover.series}</textPath></text>
-        </svg></span>
-  <img class="cover-art" src="pages/front-cover/cover.png" alt="Hedgehog stands with an axe and a log while Dog waters a seedling in a pot.">
-  <span class="cover-title">${cover.title}</span>
-  <span class="credits"><span>${cover.credits[0]}</span>${acorn}<span>${cover.credits[1]}</span></span>`;
+cover0.front.innerHTML = coverHTML(BOOK, base);
 
 function ensure(i) {
   const L = leaves[i]; if (!L || L.filled) return; L.filled = true;
@@ -56,15 +54,19 @@ function ensure(i) {
   }
   if (i < n) { L.back.innerHTML = `<article class="page left">${leftInner(spreads[i])}</article>`; return; }
   L.back.classList.add('cover-back');                    // the last leaf's reverse is the back cover
+  if (!backCover) {                                        // not written yet: a placeholder board
+    L.back.innerHTML = `<span class="bc-head"><span class="bc-series">${cover.series}</span><img class="bc-acorn" src="images/acorn-logo.png" alt=""></span><span class="bc-tbc">To be continued&hellip;</span>`;
+    return;
+  }
   L.back.innerHTML = `
-    <span class="bc-head"><span class="bc-series">${backCover.series}</span><img class="bc-acorn" src="pages/back-cover/acorn-logo.png" alt=""></span>
+    <span class="bc-head"><span class="bc-series">${backCover.series}</span><img class="bc-acorn" src="images/acorn-logo.png" alt=""></span>
     <span class="bc-blurb">${backCover.blurb.map((l) => l ? `<span>${l}</span>` : '<span class="gap"></span>').join('')}</span>
     <span class="bc-more">${backCover.moreTitles}</span>
-    <span class="bc-shelf">${backCover.minis.map((m) => `<img src="pages/back-cover/minis/${m}.png" alt="${m.replace(/-/g, ' ')}">`).join('')}</span>
+    <span class="bc-shelf">${backCover.minis.map((m) => `<img src="${base}pages/back-cover/minis/${m}.png" alt="${m.replace(/-/g, ' ')}">`).join('')}</span>
     <span class="bc-base">
       <span class="bc-pub">${backCover.publisher.left.map((l, i) => `<span class="${i ? '' : 'pub-name'}">${l}</span>`).join('')}</span>
-      <img class="bc-group" src="pages/back-cover/group-shot.png" alt="Frog, Cat, Fox, Mole, Rabbit, Bear, Hedgehog, Badger, Mouse, Pig, Squirrel and Hare gathered together in Acorn Wood.">
-      <span class="bc-code"><span class="bc-price">${backCover.publisher.price}</span><img class="bc-barcode" src="${backCover.barcode}" alt="Barcode"><span class="bc-warning">${backCover.publisher.warning}</span></span>
+      <img class="bc-group" src="${base}pages/back-cover/group-shot.png" alt="Frog, Cat, Fox, Mole, Rabbit, Bear, Hedgehog, Badger, Mouse, Pig, Squirrel and Hare gathered together in Acorn Wood.">
+      <span class="bc-code"><span class="bc-price">${backCover.publisher.price}</span><img class="bc-barcode" src="${base}${backCover.barcode}" alt="Barcode"><span class="bc-warning">${backCover.publisher.warning}</span></span>
     </span>
   </span>`;
 }
@@ -73,14 +75,6 @@ const zFor = (i) => (i <= current ? i + 1 : 100 - i);     // turned leaves stack
 // current = -1: shut on the front cover; current = k: spread k+1 is open (leaves 0..k are turned)
 let current = location.hash === '#back' ? n : location.hash === '#open' ? 0 : /^#s(\d+)/.test(location.hash) ? +location.hash.match(/^#s(\d+)/)[1] - 1 : -1;
 let locked = false;
-// The book starts gift-wrapped (js/wrap.js unwraps it) until the present has been opened once on this device.
-// Deep links and #unwrapped skip the wrapping; #wrapped forces it; #reset forgets that it was opened.
-const PRESENT_KEY = 'acornPresentOpened';                  // remembered in localStorage once the present has been opened
-const presentSeen = () => { try { return localStorage.getItem(PRESENT_KEY) === '1'; } catch (e) { return false; } };
-if (location.hash === '#reset') { try { localStorage.removeItem(PRESENT_KEY); } catch (e) {} }
-let wrapped = location.hash === '#wrapped' || location.hash === '#reset' ||
-  !(location.hash === '#open' || location.hash === '#back' || location.hash === '#unwrapped' || /^#s\d/.test(location.hash) || presentSeen());
-
 let readyTimer;
 function showTurns(delay) {                          // corner tabs appear only once the page has settled, and vanish on use
   clearTimeout(readyTimer);
@@ -106,7 +100,7 @@ function snap() {                                   // place every leaf instantl
   requestAnimationFrame(() => requestAnimationFrame(() => bookEl.classList.remove('no-anim')));
 }
 function turn(dir) {
-  if (locked || wrapped) return;
+  if (locked) return;
   if (dir > 0 && current < n) {
     const i = current + 1, L = leaves[i];
     ensure(i);
@@ -133,5 +127,5 @@ pagesEl.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { 
 pagesEl.addEventListener('touchend', (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 60) turn(dx < 0 ? 1 : -1); });
 
 snap();
-if (!wrapped) showTurns(500);
+showTurns(500);
 if (/flap$/.test(location.hash) && current >= 0 && current < n) leaves[current + 1].front.querySelector('.flap').click();

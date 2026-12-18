@@ -136,6 +136,6 @@ const spreads = [
 
 const cover = {
   title: "Hedgehog's Hatchet", series: 'Tales from Acorn Blood',
-  credits: ['Author', 'Illustrator']            // placeholders: real names to be supplied
+  credits: ['Ghoulia Donaldson', 'Axe Scheffler']
 };
 const acorn = `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14c0-4 4-6 9-6s9 2 9 6z"/><path d="M16 8V5M9 14c1 7 5 11 7 12 2-1 6-5 7-12M13 17c1 3 2 5 3 6"/><path d="M5 22c3 0 5-2 6-4M27 22c-3 0-5-2-6-4"/></svg>`;

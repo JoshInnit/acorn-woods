@@ -41,8 +41,7 @@ cover0.front.innerHTML = `
         </svg></span>
   <img class="cover-art" src="pages/front-cover/cover.png" alt="Hedgehog stands with an axe and a log while Dog waters a seedling in a pot.">
   <span class="cover-title">${cover.title}</span>
-  <span class="credits"><span>${cover.credits[0]}</span>${acorn}<span>${cover.credits[1]}</span></span>
-  <span class="open-hint">Tap to open</span>`;
+  <span class="credits"><span>${cover.credits[0]}</span>${acorn}<span>${cover.credits[1]}</span></span>`;
 
 function ensure(i) {
   const L = leaves[i]; if (!L || L.filled) return; L.filled = true;

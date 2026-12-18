@@ -81,7 +81,7 @@ body {
 /* cover furniture: title scroll, art, title, credits (text is live HTML) */
 .leaf > .front.outside {
   display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center;
-  padding: 3.2cqw 2.6cqw 3.4cqw 3.2cqw;
+  padding: 3.2cqw 2.6cqw 5.2cqw 3.2cqw;
 }
 /* Title scroll: painted banner art with live text curved along its upper arc (SVG textPath, so it stays real text).
    The --scroll-* variables are in SVG user units (the art is 2172 x 724): nudge x/y, change the size. */
@@ -96,10 +96,9 @@ body {
   transform: translate(var(--scroll-text-x), var(--scroll-text-y));
 }
 .cover-art { width: 96%; height: auto; display: block; margin: -.5cqw 0; }
-.cover-title { font: 400 5.3cqw/1 "IM Fell English", Georgia, serif; color: var(--accent); }
-.credits { display: flex; align-items: center; gap: 1.6cqw; font: 400 1.65cqw/1 "IM Fell English SC", Georgia, serif; letter-spacing: .08em; color: var(--ink); }
+.cover-title { font: 400 5.1cqw/1 "IM Fell English", Georgia, serif; color: var(--accent); }
+.credits { display: flex; align-items: center; gap: 1.3cqw; font: 400 1.5cqw/1 "IM Fell English SC", Georgia, serif; letter-spacing: .08em; color: var(--ink); }
 .credits svg { width: 3.4cqw; height: 3.4cqw; }
-.open-hint { position: absolute; left: 4.4cqw; bottom: 1.2cqw; font: italic 500 1.2cqw "EB Garamond", serif; color: rgba(80, 60, 40, .6); }
 
 /* ---------- Page-turn corners (bottom right = forward, bottom left = back) ---------- */
 .turn {

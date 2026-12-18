@@ -139,3 +139,15 @@ const cover = {
   credits: ['Ghoulia Donaldson', 'Axe Scheffler']
 };
 const acorn = `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14c0-4 4-6 9-6s9 2 9 6z"/><path d="M16 8V5M9 14c1 7 5 11 7 12 2-1 6-5 7-12M13 17c1 3 2 5 3 6"/><path d="M5 22c3 0 5-2 6-4M27 22c-3 0-5-2-6-4"/></svg>`;
+
+// Back cover: blurb lines, the "more titles" shelf (swap files in pages/back-cover/minis to change a title), barcode image.
+const backCover = {
+  series: 'Tales from Acorn Blood',
+  blurb: ['Blurb to come.'],
+  moreTitles: 'More titles in the Acorn Blood series:',
+  minis: [
+    'foxs-box', 'rabbits-final-nap', 'hide-the-powder-pig', 'cats-chemicals', 'squirrels-frozen-friend',
+    'mole-turns-a-blind-eye', 'badgers-body-bag', 'post-mortem-bear', 'frogs-day-in-court', 'hares-new-address'
+  ],
+  barcode: 'pages/back-cover/barcode-placeholder.svg'    // swap for the supplied barcode image
+};

@@ -19,5 +19,5 @@ docs/             art direction, script, viewer requirements
 
 Adding a spread: drop its four PNGs and `placement.json` in `pages/page-N/`, run `tools/trace_flap.py` for the outline, add an entry to `js/spreads.js`.
 
-Test shortcuts: `#open`, `#s3` (jump to a spread), `#s3flap` (jump and open its flap), `#wrapped` / `#unwrapped` (force or skip the gift-wrap intro), `#reset` (forget that the present was opened). Once opened, the book remembers it (localStorage) and skips the wrapping on later visits.
+Test shortcuts: `#open`, `#s3` (jump to a spread), `#s3flap` (jump and open its flap), `#wrapped` / `#unwrapped` (force or skip the gift-wrap intro), `#reset` (forget that the present was opened), `#back` (jump to the back cover). Once opened, the book remembers it (localStorage) and skips the wrapping on later visits.
 Fonts (EB Garamond, IM Fell English / SC) load from Google Fonts.

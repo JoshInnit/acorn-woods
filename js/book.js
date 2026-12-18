@@ -50,12 +50,22 @@ function ensure(i) {
     const flap = L.front.querySelector('.flap');
     flap.addEventListener('click', () => { const open = flap.classList.toggle('open'); flap.setAttribute('aria-expanded', String(open)); });
   }
-  L.back.innerHTML = `<article class="page left">${i < n ? leftInner(spreads[i]) : ''}</article>`;
+  if (i < n) { L.back.innerHTML = `<article class="page left">${leftInner(spreads[i])}</article>`; return; }
+  L.back.classList.add('cover-back');                    // the last leaf's reverse is the back cover
+  L.back.innerHTML = `
+    <span class="bc-head"><span class="bc-series">${backCover.series}</span><img class="bc-acorn" src="pages/back-cover/acorn-logo.png" alt=""></span>
+    <span class="bc-blurb">${backCover.blurb.map((l) => `<span>${l}</span>`).join('')}</span>
+    <span class="bc-more">${backCover.moreTitles}</span>
+    <span class="bc-shelf">${backCover.minis.map((m) => `<img src="pages/back-cover/minis/${m}.png" alt="${m.replace(/-/g, ' ')}">`).join('')}</span>
+    <span class="bc-foot">
+      <img class="bc-group" src="pages/back-cover/group-shot.png" alt="Frog, Cat, Fox, Mole, Rabbit, Bear, Hedgehog, Badger, Mouse, Pig, Squirrel and Hare gathered together in Acorn Wood.">
+      <img class="bc-barcode" src="${backCover.barcode}" alt="Barcode">
+    </span>`;
 }
 const zFor = (i) => (i <= current ? i + 1 : 100 - i);     // turned leaves stack up on the left, unturned down on the right
 
 // current = -1: shut on the front cover; current = k: spread k+1 is open (leaves 0..k are turned)
-let current = location.hash === '#open' ? 0 : /^#s(\d+)/.test(location.hash) ? +location.hash.match(/^#s(\d+)/)[1] - 1 : -1;
+let current = location.hash === '#back' ? n : location.hash === '#open' ? 0 : /^#s(\d+)/.test(location.hash) ? +location.hash.match(/^#s(\d+)/)[1] - 1 : -1;
 let locked = false;
 // The book starts gift-wrapped (js/wrap.js unwraps it) until the present has been opened once on this device.
 // Deep links and #unwrapped skip the wrapping; #wrapped forces it; #reset forgets that it was opened.
@@ -63,7 +73,7 @@ const PRESENT_KEY = 'acornPresentOpened';                  // remembered in loca
 const presentSeen = () => { try { return localStorage.getItem(PRESENT_KEY) === '1'; } catch (e) { return false; } };
 if (location.hash === '#reset') { try { localStorage.removeItem(PRESENT_KEY); } catch (e) {} }
 let wrapped = location.hash === '#wrapped' || location.hash === '#reset' ||
-  !(location.hash === '#open' || location.hash === '#unwrapped' || /^#s\d/.test(location.hash) || presentSeen());
+  !(location.hash === '#open' || location.hash === '#back' || location.hash === '#unwrapped' || /^#s\d/.test(location.hash) || presentSeen());
 
 let readyTimer;
 function showTurns(delay) {                          // corner tabs appear only once the page has settled, and vanish on use
@@ -74,11 +84,12 @@ function showTurns(delay) {                          // corner tabs appear only 
 function ui() {
   bookEl.classList.toggle('closed', current < 0);
   prevBtn.hidden = current < 0;
-  nextBtn.hidden = current >= n - 1;
+  nextBtn.hidden = current >= n;
+  bookEl.classList.toggle('at-back', current >= n);
   const c = leaves[0].el;
   if (current < 0) { c.setAttribute('role', 'button'); c.tabIndex = 0; c.setAttribute('aria-label', 'Open the book'); }
   else { c.removeAttribute('role'); c.removeAttribute('tabindex'); c.removeAttribute('aria-label'); }
-  document.getElementById('indicator').textContent = current < 0 ? 'Front cover' : `Spread ${current + 1} of ${n}`;
+  document.getElementById('indicator').textContent = current < 0 ? 'Front cover' : current >= n ? 'Back cover' : `Spread ${current + 1} of ${n}`;
   for (let i = Math.max(0, current - 1); i <= Math.min(n, current + 3); i++) ensure(i);
 }
 function snap() {                                   // place every leaf instantly (first paint, deep links)
@@ -90,7 +101,7 @@ function snap() {                                   // place every leaf instantl
 }
 function turn(dir) {
   if (locked || wrapped) return;
-  if (dir > 0 && current < n - 1) {
+  if (dir > 0 && current < n) {
     const i = current + 1, L = leaves[i];
     ensure(i);
     const flap = L.front.querySelector('.flap');

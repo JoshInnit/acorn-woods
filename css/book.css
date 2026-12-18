@@ -28,8 +28,10 @@ body {
   --gap: calc((100cqw - 2 * var(--lip)) * .012);
   --pw: calc((100cqw - 2 * var(--lip) - var(--gap)) / 2);
 }
-.book.closed { transform: translateX(-25%); }        /* centre the lone cover while the book is shut */
-.frame {                                             /* the right-hand board: the book body that sits under the cover */
+.book.closed { transform: translateX(-25%); }
+.book.at-back { transform: translateX(25%); }          /* shut at the back: the back cover (left half) is centred */        /* centre the lone cover while the book is shut */
+.frame {
+  transition: opacity .6s ease;                                             /* the right-hand board: the book body that sits under the cover */
   position: absolute; top: 0; bottom: 0; left: 50%; right: 0; border-radius: 0 14px 14px 0;
   border: 1px solid var(--cover-edge); border-left: 0;
   background: var(--cover-mid);
@@ -149,3 +151,21 @@ body {
 @keyframes turn { 0%, 15% { transform: rotate(0); } 55%, 100% { transform: rotate(-90deg); } }
 
 @media (prefers-reduced-motion: reduce) { .book, .leaf, .flap, .turn::before { transition-duration: 0s !important; transition-delay: 0s !important; } .hint path, .turn { animation: none; } .rotate svg { animation: none; } }
+
+/* ---------- Back cover: the last leaf's reverse, laid out like a real back cover ---------- */
+.book.at-back .frame { opacity: 0; }
+.leaf > .back.cover-back {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 3cqw 3.4cqw 3.4cqw 2.6cqw; gap: 1.2cqw;
+  box-shadow: 0 24px 50px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.35), inset -4px 0 6px -2px rgba(0,0,0,.18);
+}
+.bc-head { display: flex; flex-direction: column; align-items: center; gap: .2cqw; }
+.bc-series { font: 400 4.2cqw/1 "IM Fell English", Georgia, serif; color: var(--accent); }
+.bc-acorn { width: 8cqw; height: auto; opacity: .9; margin-top: -.4cqw; }
+.bc-blurb { display: flex; flex-direction: column; font: 500 2.1cqw/1.4 "EB Garamond", Georgia, serif; color: var(--ink); min-height: 8cqw; justify-content: center; }
+.bc-more { font: 500 1.55cqw/1 "EB Garamond", Georgia, serif; color: var(--ink); }
+.bc-shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: .9cqw; width: 82%; }
+.bc-shelf img { width: 100%; height: auto; display: block; border-radius: 3px; background: #fffdf4; box-shadow: 0 1px 3px rgba(60,40,10,.35); }
+.bc-foot { position: relative; width: 100%; flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: space-between; }
+.bc-group { width: 70%; height: auto; display: block; margin-left: -1.2cqw; margin-bottom: -1.6cqw; }
+.bc-barcode { width: 15cqw; height: 5.4cqw; display: block; object-fit: fill; background: #fff; padding: .5cqw; border-radius: 2px; margin-bottom: 0; }

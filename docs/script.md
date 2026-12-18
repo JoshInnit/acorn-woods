@@ -46,10 +46,10 @@ A flowerbed that's new.
 
 ## 7
 Cat has come to visit,
-But Hedgehog's none too glad.
+Much to Hedgehog's dismay.
 
 What's this Cat has brought along?
-Perhaps she's not so bad...
+She'll live another day.
 
 ## 8
 Frog is having a nice day out,

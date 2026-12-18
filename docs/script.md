@@ -14,14 +14,14 @@ Hedgehog's off to gather wood,
 He's asked his friend along.
 
 What's this in his gardening shed?
-Something sharp and strong.
+Something sharp, and strong.
 
 ## 3
 Off they wander into Acorn Wood,
 Beyond the Old Oak Tree.
 
 Who's this coming home again?
-Let's lift the flap and see.
+Let's lift the flap and see!
 
 ## 4
 Badger's getting worried now,
@@ -42,18 +42,18 @@ Hedgehog's been out digging,
 He's had a lot to do.
 
 What's behind the wheelbarrow?
-A flowerbed that's new.
+A flowerbed that's new!
 
 ## 7
 Cat has come to visit,
 Much to Hedgehog's dismay.
 
 What's this Cat has brought along?
-She'll live another day.
+She survives another day.
 
 ## 8
 Frog is having a nice day out,
 And Hedgehog's coming too.
 
 What's inside his hold-all?
-A bucket, spade and shoe.
+A bucket, spade, and... shoe?

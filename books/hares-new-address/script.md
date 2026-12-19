@@ -28,7 +28,7 @@ Oh look, she’s lying low.
 
 ## Spread 4
 
-Miss Hare had met the Acorn Piggies  
+See, Miss Hare had met the Acorn Piggies  
 And struck a little deal.
 
 They’d found her somewhere new to live,  

@@ -45,7 +45,7 @@ A great big pile of hair!
 ## Spread 6
 
 Hare has found some dark glasses,  
-A coat and some boots as well.
+A coat, and boots as well.
 
 Who’s that behind the dressing screen?  
 It’s very hard to tell.

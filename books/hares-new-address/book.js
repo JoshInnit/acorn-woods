@@ -90,7 +90,7 @@ const spreads = [
       right: 'Hare, in a huge pink wig, patchwork coat and clown boots, admires a flattering reflection of herself in a tall mirror, with a dressing screen beside her.',
       flap: 'Open or close the dressing screen'
     },
-    left:  { top: 'Hare has found some dark glasses,', bottom: 'A coat and some boots as well.' },
+    left:  { top: 'Hare has found some dark glasses,', bottom: 'A coat, and boots as well.' },
     right: { top: 'Who\'s that behind the dressing screen?', bottom: 'It\'s very hard to tell.' },
     flap: {
       outline: 'M0.18 99.51 Q-0.06 99.26 0.06 49.78 Q0.18 0.31 1.17 0.13 Q2.15 -0.06 50.70 0.01 Q99.24 0.08 99.69 0.48 Q100.14 0.89 100.02 50.27 Q99.90 99.66 99.16 99.83 Q98.42 100.00 50.29 100.00 Q2.15 100.00 1.29 99.88 Q0.43 99.76 0.18 99.51 Z',

@@ -13,7 +13,7 @@ Something’s not quite right.
 ## Spread 2
 
 There’s knocking at the front door,  
-And Hare is in despair.
+And Miss Hare is in despair.
 
 Who’s come round to visit?  
 A very grumpy Bear.

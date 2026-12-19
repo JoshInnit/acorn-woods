@@ -53,10 +53,10 @@ It’s very hard to tell.
 ## Spread 7
 
 Hare is going somewhere new,  
-But we’re not told quite where.
+But we’re not allowed to know.
 
 What’s in the removal van?  
-Her books, her bed, her chair.
+Her things are packed to go.
 
 ## Spread 8
 

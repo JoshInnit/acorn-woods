@@ -28,11 +28,11 @@ Oh look, she’s lying low.
 
 ## Spread 4
 
-Miss Hare had told the Acorn Piggies  
-About her life of crime.
+Miss Hare had met the Acorn Piggies  
+And struck a little deal.
 
-They’ll find her somewhere new to live,  
-So she won’t be doing time.
+They’d found her somewhere new to live,  
+As she’d agreed to squeal.
 
 ## Spread 5
 

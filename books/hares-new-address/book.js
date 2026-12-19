@@ -58,8 +58,8 @@ const spreads = [
       right: 'An open evidence folder on the desk.',
       flap: 'Open or close the evidence folder'
     },
-    left:  { top: 'Miss Hare had told the Acorn Piggies', bottom: 'About her life of crime.' },
-    right: { top: 'They\'ll find her somewhere new to live,', bottom: 'So she won\'t be doing time.' },
+    left:  { top: 'Miss Hare had met the Acorn Piggies', bottom: 'And struck a little deal.' },
+    right: { top: 'They\'d found her somewhere new to live,', bottom: 'As she\'d agreed to squeal.' },
     flap: {
       outline: 'M-0.00 53.72 Q-0.00 9.58 0.06 5.64 Q0.12 1.70 0.62 1.15 Q1.12 0.60 2.01 0.34 Q2.90 0.08 49.90 0.08 Q96.89 0.08 98.08 0.43 Q99.26 0.78 99.73 1.65 Q100.21 2.53 100.21 50.04 Q100.21 97.55 99.73 98.42 Q99.26 99.30 98.08 99.65 Q96.89 100.00 49.90 100.00 Q2.90 100.00 1.77 99.61 Q0.65 99.21 0.33 98.53 Q-0.00 97.85 -0.00 53.72 Z',
       hinge: 'left', left: 48.893229, top: 13.671875, width: 38.020833, height: 70.3125,

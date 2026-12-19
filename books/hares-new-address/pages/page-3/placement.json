@@ -1,0 +1,44 @@
+{
+  "baseCanvas": {
+    "width": 1536,
+    "height": 1024
+  },
+  "flapVisibleBounds": {
+    "x": 216,
+    "y": 602,
+    "width": 1091,
+    "height": 302
+  },
+  "hinge": {
+    "edge": "top",
+    "transformOrigin": "50% 0%",
+    "angleOpenDegrees": 180
+  },
+  "notes": "Top-edge horizontal hinge pivots upward and leaves the under-bed space fully visible. Fit each opaque alpha>128 bound (x,y,w,h) to the flap rectangle with independent X and Y scaling. Reverse is already vertically flipped, as viewed when fully open, and has sewn hem at the top.",
+  "front": {
+    "filename": "spread-03-flap-front.png",
+    "canvas": [
+      2080,
+      756
+    ],
+    "opaqueBounds": [
+      23,
+      165,
+      2031,
+      440
+    ]
+  },
+  "reverse": {
+    "filename": "spread-03-flap-reverse.png",
+    "canvas": [
+      2079,
+      756
+    ],
+    "opaqueBounds": [
+      26,
+      159,
+      2026,
+      433
+    ]
+  }
+}

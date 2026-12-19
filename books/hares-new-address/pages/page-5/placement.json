@@ -1,0 +1,44 @@
+{
+  "baseCanvas": {
+    "width": 1536,
+    "height": 1024
+  },
+  "flapVisibleBounds": {
+    "x": 217,
+    "y": 455,
+    "width": 1103,
+    "height": 296
+  },
+  "hinge": {
+    "edge": "top",
+    "transformOrigin": "50% 0%",
+    "angleOpenDegrees": 180
+  },
+  "front": {
+    "filename": "spread-05-flap-front.png",
+    "canvas": [
+      2172,
+      724
+    ],
+    "opaqueBounds": [
+      158,
+      140,
+      1857,
+      446
+    ]
+  },
+  "reverse": {
+    "filename": "spread-05-flap-reverse.png",
+    "canvas": [
+      2172,
+      724
+    ],
+    "opaqueBounds": [
+      161,
+      116,
+      1850,
+      487
+    ]
+  },
+  "notes": "Opaque bounds are x,y,width,height at alpha>128. Fit both lid faces into the same visible bounds using independent X and Y scaling. Top horizontal hinge at rear edge of chest swings upward into the empty area above chest, like a paper flap. Open reverse sprite is already painted in opened orientation (wide edge at top, narrow edge at hinge)."
+}

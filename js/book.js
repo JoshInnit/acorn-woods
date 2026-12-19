@@ -15,14 +15,16 @@ const pagesEl = document.getElementById('pages');
 const prevBtn = document.getElementById('prev'), nextBtn = document.getElementById('next');
 const pct = (o) => Object.entries(o).map(([k, v]) => `${k}:${v}%`).join(';');
 
+// Live text laid over the art (e.g. a sign), positioned in % of the art area: { text: [lines], x, y, w, h, rot }
+const labelsHTML = (list) => (list || []).map((l) => `<span class="label" style="left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%;transform:rotate(${l.rot || 0}deg)" aria-hidden="true">${l.text.map((t) => `<span>${t}</span>`).join('')}</span>`).join('');
 const leftInner = (s) => `
   <p class="verse">${s.left.top}</p>
-  <div class="art"><img src="${base}${s.dir}/left.png" alt="${s.alt.left}"></div>
+  <div class="art"><img src="${base}${s.dir}/left.png" alt="${s.alt.left}">${labelsHTML(s.labels && s.labels.left)}</div>
   <p class="verse">${s.left.bottom}</p>`;
 const rightInner = (s) => { const f = s.flap; return `
   <p class="verse">${s.right.top}</p>
   <div class="art">
-    <img src="${base}${s.dir}/right-base.png" alt="${s.alt.right}">
+    <img src="${base}${s.dir}/right-base.png" alt="${s.alt.right}">${labelsHTML(s.labels && s.labels.right)}
     <div class="flap-zone zone-${f.hinge}" style="${pct({ left: f.left, top: f.top, width: f.width, height: f.height })}">
       <button class="flap hinge-${f.hinge}" type="button" aria-expanded="false" aria-label="${s.alt.flap}">
         <span class="face front"><img src="${base}${s.dir}/flap-front.png" alt="" style="${pct(f.front)}"><svg class="hint" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d="${f.outline}"/><path d="${f.outline}"/></svg></span>

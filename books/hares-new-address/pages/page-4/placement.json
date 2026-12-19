@@ -1,0 +1,44 @@
+{
+  "baseCanvas": {
+    "width": 1536,
+    "height": 1024
+  },
+  "flapVisibleBounds": {
+    "x": 751,
+    "y": 140,
+    "width": 584,
+    "height": 720
+  },
+  "hinge": {
+    "edge": "left",
+    "transformOrigin": "0% 50%",
+    "angleOpenDegrees": -180
+  },
+  "front": {
+    "filename": "spread-04-flap-front.png",
+    "canvas": [
+      1095,
+      1437
+    ],
+    "opaqueBounds": [
+      64,
+      67,
+      966,
+      1305
+    ]
+  },
+  "reverse": {
+    "filename": "spread-04-flap-reverse.png",
+    "canvas": [
+      1094,
+      1437
+    ],
+    "opaqueBounds": [
+      62,
+      65,
+      970,
+      1308
+    ]
+  },
+  "notes": "Opaque bounds are x,y,width,height at alpha>128. Fit both manila folder faces into the same visible bounds using independent X and Y scaling. Left vertical hinge swings the front cover into the tabletop margin left of the evidence file. The manila backing card, papers and pencil remain fixed. Reverse art is already in its final open-view orientation."
+}

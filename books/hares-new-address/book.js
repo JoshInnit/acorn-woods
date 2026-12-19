@@ -41,8 +41,8 @@ const spreads = [
       right: 'Hare lies flat under her bed, pulling both ears down, hidden behind a checked bedspread.',
       flap: 'Lift or lower the bedspread'
     },
-    left:  { top: 'Bear is peering through a window,', bottom: 'But where did Hare go?' },
-    right: { top: 'Shall we look beneath the bed?', bottom: 'Oh look, she\'s lying low.' },
+    left:  { top: 'Bear is peering through a window,', bottom: 'But where did Miss Hare go?' },
+    right: { top: 'Shall we check beneath the bed?', bottom: 'Oh look, she\'s lying low.' },
     labels: { left: [{ text: ['For', 'Sale'], x: 85.3, y: 62.3, w: 8.3, h: 8.8, rot: -2 }] },
     flap: {
       outline: 'M98.10 98.73 Q96.75 98.86 94.78 99.32 Q92.81 99.77 90.84 99.77 Q88.87 99.77 87.35 99.06 Q85.83 98.34 84.10 99.06 Q82.37 99.77 77.65 99.32 Q72.92 98.86 70.65 99.77 Q68.39 100.68 63.47 99.32 Q58.54 97.95 54.11 99.32 Q49.68 100.68 46.13 99.32 Q42.59 97.95 39.93 97.95 Q37.27 97.95 35.20 98.86 Q33.14 99.77 29.79 98.41 Q26.44 97.05 23.09 97.95 Q19.74 98.86 17.09 98.86 Q14.43 98.86 12.81 98.15 Q11.19 97.44 7.98 98.15 Q4.78 98.86 2.76 98.15 Q0.75 97.44 0.50 96.79 Q0.25 96.14 0.15 94.77 Q0.05 93.41 0.05 58.86 Q0.05 24.32 0.19 13.60 Q0.33 2.89 0.68 1.79 Q1.03 0.68 50.13 0.42 Q99.23 0.16 99.49 1.20 Q99.76 2.24 99.83 3.73 Q99.90 5.23 100.00 49.77 Q100.10 94.32 100.01 95.75 Q99.93 97.18 99.69 97.89 Q99.45 98.60 98.10 98.73 Z',
@@ -58,7 +58,7 @@ const spreads = [
       right: 'An open evidence folder on the desk.',
       flap: 'Open or close the evidence folder'
     },
-    left:  { top: 'Hare has told the Acorn Piggies', bottom: 'About her life of crime.' },
+    left:  { top: 'Miss Hare has told the Acorn Piggies', bottom: 'About her life of crime.' },
     right: { top: 'They\'ll find her somewhere new to live,', bottom: 'So she won\'t be doing time.' },
     flap: {
       outline: 'M-0.00 53.72 Q-0.00 9.58 0.06 5.64 Q0.12 1.70 0.62 1.15 Q1.12 0.60 2.01 0.34 Q2.90 0.08 49.90 0.08 Q96.89 0.08 98.08 0.43 Q99.26 0.78 99.73 1.65 Q100.21 2.53 100.21 50.04 Q100.21 97.55 99.73 98.42 Q99.26 99.30 98.08 99.65 Q96.89 100.00 49.90 100.00 Q2.90 100.00 1.77 99.61 Q0.65 99.21 0.33 98.53 Q-0.00 97.85 -0.00 53.72 Z',

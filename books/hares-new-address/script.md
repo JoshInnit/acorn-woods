@@ -21,14 +21,14 @@ A very grumpy Bear.
 ## Spread 3
 
 Bear is peering through a window,  
-But where did Hare go?
+But where did Miss Hare go?
 
-Shall we look beneath the bed?  
+Shall we check beneath the bed?  
 Oh look, she’s lying low.
 
 ## Spread 4
 
-Hare has told the Acorn Piggies  
+Miss Hare has told the Acorn Piggies  
 About her life of crime.
 
 They’ll find her somewhere new to live,  

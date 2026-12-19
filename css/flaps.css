@@ -35,3 +35,4 @@
 /* Live text on the art, e.g. the For Sale sign (spreads can set labels: { left: [{ text, x, y, w, h, rot }] }). */
 .label { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none;
   font: 400 1.25cqw/1.05 "IM Fell English SC", Georgia, serif; letter-spacing: .06em; color: #5a2a22; text-align: center; }
+.label.sold { font-family: "EB Garamond", Georgia, serif; font-weight: 600; letter-spacing: .1em; color: #c01f1a; text-shadow: 0 0 .15cqw rgba(255,255,255,.5); }

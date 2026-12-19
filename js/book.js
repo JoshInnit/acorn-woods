@@ -16,7 +16,7 @@ const prevBtn = document.getElementById('prev'), nextBtn = document.getElementBy
 const pct = (o) => Object.entries(o).map(([k, v]) => `${k}:${v}%`).join(';');
 
 // Live text laid over the art (e.g. a sign), positioned in % of the art area: { text: [lines], x, y, w, h, rot }
-const labelsHTML = (list) => (list || []).map((l) => `<span class="label" style="left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%;transform:rotate(${l.rot || 0}deg)" aria-hidden="true">${l.text.map((t) => `<span>${t}</span>`).join('')}</span>`).join('');
+const labelsHTML = (list) => (list || []).map((l) => `<span class="label ${l.cls || ''}" style="${l.size ? `font-size:${l.size}cqw;` : ''}left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%;transform:rotate(${l.rot || 0}deg)" aria-hidden="true">${l.text.map((t) => `<span>${t}</span>`).join('')}</span>`).join('');
 const leftInner = (s) => `
   <p class="verse">${s.left.top}</p>
   <div class="art"><img src="${base}${s.dir}/left.png" alt="${s.alt.left}">${labelsHTML(s.labels && s.labels.left)}</div>

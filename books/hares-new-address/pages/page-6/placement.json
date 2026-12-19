@@ -1,0 +1,44 @@
+{
+  "baseCanvas": {
+    "width": 1536,
+    "height": 1024
+  },
+  "flapVisibleBounds": {
+    "x": 511,
+    "y": 8,
+    "width": 458,
+    "height": 984
+  },
+  "hinge": {
+    "edge": "left",
+    "transformOrigin": "0% 50%",
+    "angleOpenDegrees": 180
+  },
+  "notes": "A tall sage floral dressing-screen panel, hinged at left. The real comically dressed Hare disappears behind it whilst the mirror remains visible; the inside/reverse is plain sage fabric. Each full PNG is positioned by its alpha >128 bounds. Reverse is drawn in the fully opened orientation.",
+  "front": {
+    "filename": "spread-06-flap-front.png",
+    "canvas": [
+      860,
+      1829
+    ],
+    "opaqueBounds": [
+      81,
+      69,
+      698,
+      1691
+    ]
+  },
+  "reverse": {
+    "filename": "spread-06-flap-reverse.png",
+    "canvas": [
+      860,
+      1828
+    ],
+    "opaqueBounds": [
+      83,
+      45,
+      695,
+      1739
+    ]
+  }
+}

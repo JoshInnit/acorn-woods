@@ -28,7 +28,7 @@ Oh look, she’s lying low.
 
 ## Spread 4
 
-Miss Hare has told the Acorn Piggies  
+Miss Hare had told the Acorn Piggies  
 About her life of crime.
 
 They’ll find her somewhere new to live,  

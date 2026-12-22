@@ -143,6 +143,28 @@ const cover = {
   credits: ['Ghoulia Donaldson', 'Axe Scheffler']
 };
 
-// No back cover yet: the book ends on a "to be continued" board until the script and art are finished.
-registerBook('hares-new-address', { order: 2, spreads, cover, status: 'work in progress' });
+// Back cover: the series shelf (minis, group shot, barcode) is shared in images/back-cover.
+const backCover = {
+  series: 'Tales from Acorn Blood',
+  blurb: [
+    'Miss Hare has more than just clothes to wash,', 'and an unexpected visitor leaves her',
+    'in a bit of a spin. With a little help from the', 'Acorn Piggies, she\'s ready for a fresh start.',
+    '', 'But will a new disguise and a new address', 'be enough to leave her old life behind?'
+  ],
+  moreTitles: 'More titles in the Acorn Blood series:',
+  minis: [
+    'foxs-box', 'rabbits-final-nap', 'hide-the-powder-pig', 'cats-chemicals', 'squirrels-frozen-friend',
+    'mole-turns-a-blind-eye', 'badgers-body-bag', 'post-mortem-bear', 'frogs-day-in-court', 'hedgehogs-hatchet'
+  ],
+  publisher: {
+    left: [
+      'MacKillan Children\'s Books',
+      'All rights reserved. All wrongs concealed.',
+      'No animals were harmed in the making of this book. Hare was unavailable for comment.'
+    ],
+    price: 'UK £6.66',
+    warning: 'Not suitable for children under 216 months.'
+  }
+};
+registerBook('hares-new-address', { order: 2, spreads, cover, backCover, status: 'work in progress' });
 })();

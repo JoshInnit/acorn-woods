@@ -64,11 +64,11 @@ function ensure(i) {
     <span class="bc-head"><span class="bc-series">${backCover.series}</span><img class="bc-acorn" src="images/acorn-logo.png" alt=""></span>
     <span class="bc-blurb">${backCover.blurb.map((l) => l ? `<span>${l}</span>` : '<span class="gap"></span>').join('')}</span>
     <span class="bc-more">${backCover.moreTitles}</span>
-    <span class="bc-shelf">${backCover.minis.map((m) => `<img src="${base}pages/back-cover/minis/${m}.png" alt="${m.replace(/-/g, ' ')}">`).join('')}</span>
+    <span class="bc-shelf">${backCover.minis.map((m) => `<img src="images/back-cover/minis/${m}.png" alt="${m.replace(/-/g, ' ')}">`).join('')}</span>
     <span class="bc-base">
       <span class="bc-pub">${backCover.publisher.left.map((l, i) => `<span class="${i ? '' : 'pub-name'}">${l}</span>`).join('')}</span>
-      <img class="bc-group" src="${base}pages/back-cover/group-shot.png" alt="Frog, Cat, Fox, Mole, Rabbit, Bear, Hedgehog, Badger, Mouse, Pig, Squirrel and Hare gathered together in Acorn Wood.">
-      <span class="bc-code"><span class="bc-price">${backCover.publisher.price}</span><img class="bc-barcode" src="${base}${backCover.barcode}" alt="Barcode"><span class="bc-warning">${backCover.publisher.warning}</span></span>
+      <img class="bc-group" src="images/back-cover/group-shot.png" alt="Frog, Cat, Fox, Mole, Rabbit, Bear, Hedgehog, Badger, Mouse, Pig, Squirrel and Hare gathered together in Acorn Wood.">
+      <span class="bc-code"><span class="bc-price">${backCover.publisher.price}</span><img class="bc-barcode" src="images/back-cover/barcode.png" alt="Barcode"><span class="bc-warning">${backCover.publisher.warning}</span></span>
     </span>
   </span>`;
 }

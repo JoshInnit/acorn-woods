@@ -153,7 +153,6 @@ const backCover = {
     'foxs-box', 'rabbits-final-nap', 'hide-the-powder-pig', 'cats-chemicals', 'squirrels-frozen-friend',
     'mole-turns-a-blind-eye', 'badgers-body-bag', 'post-mortem-bear', 'frogs-day-in-court', 'hares-new-address'
   ],
-  barcode: 'pages/back-cover/barcode.png',
   publisher: {                                           // small print: left column; price + warning sit around the barcode
     left: [
       'MacKillan Children\'s Books',

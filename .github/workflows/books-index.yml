@@ -1,17 +1,24 @@
 # Keeps books/index.js (the bookshelf) in step with the folders under books/.
-# On every push to main: regenerate it, and commit it back if it changed (GitHub Pages then redeploys).
+# On every push to main that touches books/: regenerate it, and commit it back if it changed (GitHub Pages then redeploys).
+# This repo uses the SHA-256 object format, which actions/checkout can't fetch, so git is driven by hand.
 name: Update bookshelf
 on:
   push:
     branches: [main]
     paths: ['books/**']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
   index:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Fetch the repository (sha256)
+        run: |
+          git init -q --object-format=sha256 -b main .
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth=1 origin main
+          git checkout -q -B main FETCH_HEAD
       - run: python3 tools/build_index.py
       - name: Commit if changed
         run: |
@@ -19,6 +26,8 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add books/index.js
-            git commit -m "Update bookshelf index"
-            git push
+            git commit -qm "Update bookshelf index"
+            git push -q origin main
+          else
+            echo "books/index.js already up to date"
           fi

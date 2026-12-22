@@ -23,7 +23,7 @@ const leftInner = (s) => `
   <p class="verse">${s.left.bottom}</p>`;
 const rightInner = (s) => { const f = s.flap; return `
   <p class="verse">${s.right.top}</p>
-  <div class="art">
+  <div class="art"${s.rightFit ? ` style="transform:scale(${s.rightFit.scale});transform-origin:${s.rightFit.origin}"` : ''}>
     <img src="${base}${s.dir}/right-base.png" alt="${s.alt.right}">${labelsHTML(s.labels && s.labels.right)}
     <div class="flap-zone zone-${f.hinge}" style="${pct({ left: f.left, top: f.top, width: f.width, height: f.height })}">
       <button class="flap hinge-${f.hinge}" type="button" aria-expanded="false" aria-label="${s.alt.flap}">

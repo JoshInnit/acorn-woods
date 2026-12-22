@@ -13,7 +13,7 @@ function coverHTML(book, base) {
       <text><textPath href="#${arc}" startOffset="50%" text-anchor="middle">${c.series}</textPath></text>
     </svg></span>
   <img class="cover-art" src="${base}pages/front-cover/cover.png" alt="${c.alt || ''}">
-  <span class="cover-title">${c.title}</span>
+  <span class="cover-title"${c.title.length > 16 ? ' style="font-size:4.2cqw"' : ''}>${c.title}</span>
   <span class="credits"><span>${c.credits[0]}</span>${acorn}<span>${c.credits[1]}</span></span>`;
 }
 

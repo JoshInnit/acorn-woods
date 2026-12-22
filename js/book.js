@@ -5,7 +5,7 @@ if(window.visualViewport) window.visualViewport.addEventListener('resize',setVh)
 // Reader behaviour: leaves, page turns, flaps. The book comes from books/<slug>/book.js (?book=<slug>); see js/common.js.
 const slug = new URLSearchParams(location.search).get('book');
 const BOOK = BOOKS[slug];
-if (!BOOK) { document.querySelector('.stage').innerHTML = '<p class="nav">That book isn\'t on the shelf. <a href="./">Back to the bookshelf</a></p>'; throw new Error('Unknown book: ' + slug); }
+if (!BOOK) { document.querySelector('.stage').innerHTML = '<p class="nav">That book isn\'t on the shelf. <a href="index.html">Back to the bookshelf</a></p>'; throw new Error('Unknown book: ' + slug); }
 const base = `books/${slug}/`;
 const { spreads, cover, backCover } = BOOK;
 document.title = cover.title;

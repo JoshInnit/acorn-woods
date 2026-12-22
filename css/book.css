@@ -110,7 +110,7 @@ body {
   font: 500 var(--scroll-text-size) "EB Garamond", Georgia, serif; letter-spacing: .01em; fill: #5a3320;
   transform: translate(var(--scroll-text-x), var(--scroll-text-y));
 }
-.cover-art { width: 96%; height: auto; display: block; margin: -.5cqw 0; }
+.cover-art { width: 96%; aspect-ratio: 3 / 2; object-fit: contain; display: block; margin: -.5cqw 0; }   /* covers are 3:2 canvases; keep the slot fixed even if a placeholder is another shape */
 .cover-title { font: 400 5.1cqw/1 "IM Fell English", Georgia, serif; color: var(--accent); }
 .credits { display: flex; align-items: center; gap: 1.3cqw; font: 400 1.5cqw/1 "IM Fell English SC", Georgia, serif; letter-spacing: .08em; color: var(--ink); }
 .credits svg { width: 3.4cqw; height: 3.4cqw; }

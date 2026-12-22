@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IM+Fell+English&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/book.css?v=4">
-  <link rel="stylesheet" href="css/flaps.css?v=4">
+  <link rel="stylesheet" href="css/book.css?v=5">
+  <link rel="stylesheet" href="css/flaps.css?v=5">
 </head>
 <body>
   <div class="rotate" role="status">
@@ -21,7 +21,7 @@
   </div>
 
   <div class="stage">
-    <a class="shelf-link" href="./">&lsaquo; Bookshelf</a>
+    <a class="shelf-link" href="index.html">&lsaquo; Bookshelf</a>
     <div class="book closed" id="book">
       <div class="frame"></div>
       <div class="pages" id="pages">
@@ -31,11 +31,11 @@
     </div>
     <p class="nav" id="indicator" aria-live="polite"></p>
   </div>
-  <script src="js/common.js?v=4"></script>
+  <script src="js/common.js?v=5"></script>
   <script>
     // The book is chosen by ?book=<slug>; its content lives in books/<slug>/book.js
     const wanted = new URLSearchParams(location.search).get('book');
-    loadScripts(/^[a-z0-9-]+$/.test(wanted || '') ? ['books/' + wanted + '/book.js', 'js/book.js?v=4'] : ['js/book.js?v=4'], () => {});
+    loadScripts(/^[a-z0-9-]+$/.test(wanted || '') ? ['books/' + wanted + '/book.js', 'js/book.js?v=5'] : ['js/book.js?v=5'], () => {});
   </script>
 </body>
 </html>

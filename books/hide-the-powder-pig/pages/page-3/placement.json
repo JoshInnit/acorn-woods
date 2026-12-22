@@ -1,0 +1,62 @@
+{
+  "rightBaseCanvas": {
+    "width": 1536,
+    "height": 1024
+  },
+  "frontSourceVisibleBounds": {
+    "left": 62,
+    "top": 58,
+    "right": 1365,
+    "bottom": 1027
+  },
+  "reverseSourceVisibleBounds": {
+    "left": 66,
+    "top": 34,
+    "right": 1398,
+    "bottom": 1053
+  },
+  "closedPlacement": {
+    "x": 233,
+    "y": 523,
+    "width": 431,
+    "height": 354
+  },
+  "openPlacement": {
+    "x": -198,
+    "y": 523,
+    "width": 431,
+    "height": 354
+  },
+  "hinge": {
+    "edge": "left",
+    "x": 233,
+    "origin": "0% 50%",
+    "axis": "vertical",
+    "opening": "leftwards",
+    "rotationDegrees": -180
+  },
+  "mirrorSourceX": {
+    "front": true,
+    "reverse": true
+  },
+  "reverseIsAlreadyOpenOrientation": true,
+  "notes": "Use visible alpha bounds for sizing, not full source canvas. Open cover extends beyond the native right-base artwork; use the provided page layout to leave enough clearance. Mirror both cropped source faces horizontally in placement; the reverse is then in open orientation. Both sprite art files remain unchanged.",
+  "previewLayout": {
+    "page_size": [
+      1024,
+      1024
+    ],
+    "left": {
+      "x": 36,
+      "y": 205,
+      "width": 952,
+      "height": 635
+    },
+    "right": {
+      "x": 145,
+      "y": 225,
+      "width": 860,
+      "height": 573
+    }
+  }
+}

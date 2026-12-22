@@ -29,15 +29,47 @@ for kind, name in (('left', 'left'), ('right-base', 'right-base'), ('flap-front'
 shutil.copyfile(os.path.join(src, 'placement.json'), os.path.join(dest, 'placement.json'))
 
 p = json.load(open(os.path.join(src, 'placement.json')))
-W, H = p['baseCanvas']['width'], p['baseCanvas']['height']
-v = p['flapVisibleBounds']
 r = lambda x: round(x, 6)
-def face(f):
-    (cw, ch), (ox, oy, ow, oh) = f['canvas'], f['opaqueBounds']
-    return dict(left=r(-ox / ow * 100), top=r(-oy / oh * 100), width=r(cw / ow * 100), height=r(ch / oh * 100))
-front, reverse = face(p['front']), face(p['reverse'])
+
+def png_size(path):
+    import struct
+    d = open(path, 'rb').read(24); return struct.unpack('>II', d[16:24])
+
+def face_pct(canvas, bounds):
+    """Offsets (as % of the flap zone) that place an image so its opaque bounds fill the zone."""
+    (cw, ch), (ox, oy, ow, oh) = canvas, bounds
+    return dict(left=-ox / ow * 100, top=-oy / oh * 100, width=cw / ow * 100, height=ch / oh * 100)
+
+mirror = False
+if 'closedPlacement' in p:          # second packaging: source visible bounds + placement in base pixels
+    W, H = p['rightBaseCanvas']['width'], p['rightBaseCanvas']['height']
+    z = p['closedPlacement']
+    v = dict(x=z['x'], y=z['y'], width=z['width'], height=z['height'])
+    def sb(name):
+        b = p[name + 'SourceVisibleBounds']
+        return face_pct(png_size(os.path.join(dest, f'flap-{name}.png')), (b['left'], b['top'], b['right'] - b['left'], b['bottom'] - b['top']))
+    front, reverse = sb('front'), sb('reverse')
+    hinge = p['hinge']['edge']
+    mirror = bool(p.get('mirrorSourceX'))
+else:                                # first packaging
+    W, H = p['baseCanvas']['width'], p['baseCanvas']['height']
+    v = p['flapVisibleBounds']
+    front, reverse = face_pct(p['front']['canvas'], p['front']['opaqueBounds']), face_pct(p['reverse']['canvas'], p['reverse']['opaqueBounds'])
+    hinge = p['hinge']['edge']
+
 outline, _ = trace(os.path.join(dest, 'flap-front.png'), front['left'], front['top'], front['width'], front['height'])
+front = {k: r(x) for k, x in front.items()}; reverse = {k: r(x) for k, x in reverse.items()}
+if mirror:                           # the art is drawn for the other hinge: flip the faces (the reader applies scaleX(-1) when mirror is set)
+    import re
+    for f in (front, reverse): f['left'] = r(100 - f['left'] - f['width'])
+    nums = iter(re.findall(r'-?\d+\.?\d*|[A-Za-z]', outline)); toks = []
+    flip = True
+    for t in nums:
+        if t.isalpha(): toks.append(t); flip = True
+        else: toks.append('%.2f' % (100 - float(t)) if flip else t); flip = not flip
+    outline = ' '.join(toks)
 open(os.path.join(dest, 'outline.path'), 'w').write(outline + '\n')
-hinge = p['hinge']['edge']
 flap = dict(outline=outline, hinge=hinge, left=r(v['x'] / W * 100), top=r(v['y'] / H * 100), width=r(v['width'] / W * 100), height=r(v['height'] / H * 100), front=front, reverse=reverse)
+if mirror: flap['mirror'] = True
 print(json.dumps(flap, indent=2))
+if 'signText' in p: sys.stderr.write('signText: %s\n' % json.dumps(p['signText']))

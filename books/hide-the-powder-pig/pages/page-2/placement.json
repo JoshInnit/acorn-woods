@@ -1,0 +1,58 @@
+{
+  "rightBaseCanvas": {
+    "width": 1536,
+    "height": 1024
+  },
+  "frontSourceVisibleBounds": {
+    "left": 71,
+    "top": 24,
+    "right": 915,
+    "bottom": 1515
+  },
+  "reverseSourceVisibleBounds": {
+    "left": 126,
+    "top": 25,
+    "right": 947,
+    "bottom": 1516
+  },
+  "closedPlacement": {
+    "x": 650,
+    "y": 130,
+    "width": 505,
+    "height": 765
+  },
+  "openPlacement": {
+    "x": 1155,
+    "y": 130,
+    "width": 505,
+    "height": 765
+  },
+  "hinge": {
+    "edge": "right",
+    "x": 1155,
+    "origin": "100% 50%",
+    "axis": "vertical",
+    "opening": "rightwards",
+    "rotationDegrees": 180
+  },
+  "reverseIsAlreadyOpenOrientation": true,
+  "notes": "Use visible alpha bounds for sizing, not full source canvas. Open cover extends beyond the native right-base artwork; use the provided page layout to leave enough clearance. The reverse is already drawn in open orientation. Both sprite art files remain unchanged.",
+  "previewLayout": {
+    "page_size": [
+      1024,
+      1024
+    ],
+    "left": {
+      "x": 36,
+      "y": 205,
+      "width": 952,
+      "height": 635
+    },
+    "right": {
+      "x": 30,
+      "y": 225,
+      "width": 860,
+      "height": 573
+    }
+  }
+}

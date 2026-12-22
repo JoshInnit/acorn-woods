@@ -1,0 +1,69 @@
+{
+  "rightBaseCanvas": {
+    "width": 1536,
+    "height": 1024
+  },
+  "frontSourceVisibleBounds": {
+    "left": 221,
+    "top": 103,
+    "right": 798,
+    "bottom": 1447
+  },
+  "reverseSourceVisibleBounds": {
+    "left": 203,
+    "top": 37,
+    "right": 820,
+    "bottom": 1498
+  },
+  "closedPlacement": {
+    "x": 1120,
+    "y": 354,
+    "width": 218,
+    "height": 397
+  },
+  "openPlacement": {
+    "x": 1338,
+    "y": 354,
+    "width": 218,
+    "height": 397
+  },
+  "hinge": {
+    "edge": "right",
+    "x": 1338,
+    "origin": "100% 50%",
+    "axis": "vertical",
+    "opening": "rightwards",
+    "rotationDegrees": 180
+  },
+  "reverseIsAlreadyOpenOrientation": true,
+  "signText": {
+    "text": "POLICE",
+    "centerX": 1212,
+    "centerY": 298,
+    "fontSize": 52,
+    "fontFamily": "DejaVu Sans",
+    "fontWeight": "bold",
+    "color": "#30485b",
+    "coordinateSpace": "rightBaseCanvas",
+    "bakedIn": false
+  },
+  "notes": "Use visible alpha bounds for sizing, not full source canvas. Open door extends just beyond the native right-base artwork; use the provided page layout to leave enough clearance. Reverse is already in open orientation. Both sprite art files remain unchanged. The sign is a separate text overlay, not baked into base art.",
+  "previewLayout": {
+    "page_size": [
+      1024,
+      1024
+    ],
+    "left": {
+      "x": 20,
+      "y": 265,
+      "width": 984,
+      "height": 656
+    },
+    "right": {
+      "x": 20,
+      "y": 205,
+      "width": 984,
+      "height": 656
+    }
+  }
+}

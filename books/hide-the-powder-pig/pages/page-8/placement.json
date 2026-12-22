@@ -1,0 +1,58 @@
+{
+  "rightBaseCanvas": {
+    "width": 1536,
+    "height": 1024
+  },
+  "frontSourceVisibleBounds": {
+    "left": 40,
+    "top": 65,
+    "right": 2132,
+    "bottom": 655
+  },
+  "reverseSourceVisibleBounds": {
+    "left": 42,
+    "top": 91,
+    "right": 2128,
+    "bottom": 652
+  },
+  "closedPlacement": {
+    "x": 548,
+    "y": 625,
+    "width": 535,
+    "height": 156
+  },
+  "openPlacement": {
+    "x": 548,
+    "y": 469,
+    "width": 535,
+    "height": 156
+  },
+  "hinge": {
+    "edge": "top",
+    "y": 625,
+    "origin": "50% 0%",
+    "axis": "horizontal",
+    "opening": "upwards",
+    "rotationDegrees": -180
+  },
+  "reverseIsAlreadyOpenOrientation": true,
+  "notes": "Use visible alpha bounds for sizing, not full source canvas. Reverse is already in open orientation. Both sprite art files remain unchanged. No text is baked into the artwork.",
+  "previewLayout": {
+    "page_size": [
+      1024,
+      1024
+    ],
+    "left": {
+      "x": 36,
+      "y": 205,
+      "width": 952,
+      "height": 635
+    },
+    "right": {
+      "x": 36,
+      "y": 205,
+      "width": 952,
+      "height": 635
+    }
+  }
+}
